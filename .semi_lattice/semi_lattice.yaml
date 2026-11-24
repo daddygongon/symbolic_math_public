@@ -99,6 +99,15 @@
   :y: 437
   :color: green
   :fixed: true
+- :id: 12
+  :name: d9 ペア試験
+  :type: icon
+  :file_path: d9_mid_term_exam/readme.html
+  :icon_path: d8_reharsal/dummy_icon.png
+  :x: 252
+  :y: 524
+  :color: green
+  :fixed: true
 :edges:
 - :from: 1
   # from: hyper_card/, to: アナウンス, link
@@ -130,3 +139,6 @@
 - :from: 1
   # from: hyper_card/, to: d8 ペア試験リハ
   :to: 11
+- :from: 1
+  # from: hyper_card/, to: d9 ペア試験
+  :to: 12
