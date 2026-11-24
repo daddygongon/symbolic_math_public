@@ -10,12 +10,12 @@ task :default do
   Rake.application.display_tasks_and_comments
 end
 
-desc "prepare exam " #desc -> description
-task :exam do # any name on task_name
+desc "prepare exam answer" #desc -> description
+task :ans do # any name on task_name
   # your code goes here
-  ["cp hidden_files/26_pair_ref.pdf hidden_files/26_pair.ipynb .",
-   "rake rsync_public",
-   "rake push",
+  ["cp hidden_files/26_pair_ans.pdf hidden_files/26_pair_ans.ipynb .",
+   "mkstack rsync_public",
+   "mkstack push",
    "cd ../symbolic_math_public",
    "auto_git -m \"for prepare exam\"",
 ].each do |comm|
