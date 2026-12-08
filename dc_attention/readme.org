@@ -19,7 +19,7 @@
 | [[file:./dummy_icon.png]]
 
 * 今週提出の課題
-| 提出宿題 | [[file:./q11_llm_attention_demo.ipynb]] | [[https://github.com/daddygongon/symbolic_math_public/blob/main/d5_la_basic/gw4_svd_vs_qr_sp.ipynb][github]] |
+| 提出宿題 | [[file:./q11_llm_attention_demo.ipynb]] | [[https://github.com/daddygongon/symbolic_math_public/blob/main/dc_attention/q11_llm_attention_demo.ipynb][github]] |
 # | グループ課題         | [[file:./gw4_svd_vs_qr_sp.ipynb]]     | [[https://github.com/daddygongon/symbolic_math_public/blob/main/d5_la_basic/gw4_svd_vs_qr_sp.ipynb][github]] |
 # | 解答例               | file:./gw4_svd_vs_qr_sp_ans.ipynb | [[https://github.com/daddygongon/symbolic_math_public/blob/main/d5_la_basic/gw4_svd_vs_qr_sp_ans.ipynb][github]] |
 
