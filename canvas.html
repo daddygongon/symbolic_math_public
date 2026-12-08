@@ -115,8 +115,8 @@ const nodes = [
     "type": "icon",
     "file_path": "d3_diff_int/readme.html",
     "icon_path": "d3_diff_int/dummy_icon.png",
-    "x": 461,
-    "y": 58,
+    "x": 500,
+    "y": 55,
     "color": "green",
     "fixed": true
   },
@@ -137,8 +137,8 @@ const nodes = [
     "type": "icon",
     "file_path": "d1_init/readme.html",
     "icon_path": "d1_init/d1_init.001.png",
-    "x": 167,
-    "y": 58,
+    "x": 132,
+    "y": 57,
     "color": "green",
     "fixed": true
   },
@@ -148,8 +148,8 @@ const nodes = [
     "type": "icon",
     "file_path": "dd_final_exam/readme.html",
     "icon_path": ".semi_lattice/icons/folder.png",
-    "x": 182,
-    "y": 392,
+    "x": 157,
+    "y": 368,
     "color": "green",
     "fixed": true
   },
@@ -181,8 +181,8 @@ const nodes = [
     "type": "icon",
     "file_path": "da_diff/readme.html",
     "icon_path": "da_diff/dummy_icon.png",
-    "x": 207,
-    "y": 496,
+    "x": 194,
+    "y": 498,
     "color": "green",
     "fixed": true
   },
@@ -192,19 +192,19 @@ const nodes = [
     "type": "icon",
     "file_path": "d0_anounce/readme.html",
     "icon_path": "d0_anounce/dummy_icon.png",
-    "x": 126,
-    "y": 146,
+    "x": 117,
+    "y": 176,
     "color": "green",
     "fixed": true
   },
   {
     "id": 1,
-    "name": "Bundler and TDD",
+    "name": "Symbolic Math with Python",
     "type": "stack",
     "file_path": ".",
     "icon_path": ".semi_lattice/icons/stack.png",
-    "x": 237,
-    "y": 260,
+    "x": 263,
+    "y": 212,
     "color": "green",
     "fixed": true
   }
@@ -276,13 +276,22 @@ const edges = [
 const nodeMap = new Map(nodes.map(node => [node.id, node]));
 
 const nodesWithIcons = nodes.filter(node => node.icon_path);
+// hc view（mk_semi_lattice 0.5.1）の画像ノードの描画寸法．
+const iconSizes = new Map([
+  ['icon', [120.96, 77.76]],
+  ['dir', [134.4, 86.4]],
+  ['dir_icon', [134.4, 86.4]],
+  ['document', [45.6, 67.2]],
+  ['stack', [80, 80]]
+]);
 const defaultIconWidth = 120;
 const defaultIconHeight = 90;
 
 // 画像を読み込めない場合にもラベルとクリック領域を残す
 nodes.forEach(node => {
-  node.width = defaultIconWidth;
-  node.height = defaultIconHeight;
+  const [width, height] = iconSizes.get(node.type) || [defaultIconWidth, defaultIconHeight];
+  node.width = width;
+  node.height = height;
   node.img = null;
   node.imageLoadError = false;
 });
@@ -345,10 +354,10 @@ function loadNodeImage(node) {
     const img = new Image();
 
     img.onload = () => {
-      // 元画像の縦横比を維持して高さを計算
-      const aspectRatio = img.naturalHeight / img.naturalWidth;
-      node.width = defaultIconWidth;
-      node.height = defaultIconWidth * aspectRatio;
+      // 寸法が定義されていない type では元画像の縦横比を維持する．
+      if (!iconSizes.has(node.type)) {
+        node.height = node.width * img.naturalHeight / img.naturalWidth;
+      }
       node.img = img;
       resolve();
     };

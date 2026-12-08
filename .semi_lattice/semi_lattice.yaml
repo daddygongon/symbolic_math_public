@@ -1,12 +1,12 @@
 ---
 :nodes:
 - :id: 1
-  :name: Bundler and TDD
+  :name: Symbolic Math with Python
   :type: stack
   :file_path: "."
   :icon_path:
-  :x: 237
-  :y: 260
+  :x: 263
+  :y: 212
   :color: green
   :fixed: true
 - :id: 2
@@ -14,8 +14,8 @@
   :type: icon
   :file_path: d0_anounce/readme.html
   :icon_path: d0_anounce/dummy_icon.png
-  :x: 126
-  :y: 146
+  :x: 117
+  :y: 176
   :color: green
   :fixed: true
 - :id: 3
@@ -23,8 +23,8 @@
   :type: icon
   :file_path: da_diff/readme.html
   :icon_path: da_diff/dummy_icon.png
-  :x: 207
-  :y: 496
+  :x: 194
+  :y: 498
   :color: green
   :fixed: true
 - :id: 4
@@ -50,8 +50,8 @@
   :type: icon
   :file_path: dd_final_exam/readme.html
   :icon_path: ".semi_lattice/icons/folder.png"
-  :x: 182
-  :y: 392
+  :x: 157
+  :y: 368
   :color: green
   :fixed: true
 - :id: 7
@@ -59,8 +59,8 @@
   :type: icon
   :file_path: d1_init/readme.html
   :icon_path: d1_init/d1_init.001.png
-  :x: 167
-  :y: 58
+  :x: 132
+  :y: 57
   :color: green
   :fixed: true
 - :id: 8
@@ -77,8 +77,8 @@
   :type: icon
   :file_path: d3_diff_int/readme.html
   :icon_path: d3_diff_int/dummy_icon.png
-  :x: 461
-  :y: 58
+  :x: 500
+  :y: 55
   :color: green
   :fixed: true
 - :id: 10
@@ -146,7 +146,7 @@
   :fixed: true
 :edges:
 - :from: 1
-  # from: Bundler and TDD, to: アナウンス, link
+  # from: Symbolic Math with Python, to: アナウンス, link
   :to: 2
 - :from: 6
   # from: d13 12/22 最終個別試験(Attention of LLM), to: d10 1101 : 合成関数の微分
@@ -158,25 +158,25 @@
   # from: d11 12/8 回帰から判別へ, to: d12 attentionメカニズム
   :to: 5
 - :from: 1
-  # from: Bundler and TDD, to: d13 12/22 最終個別試験(Attention of LLM)
+  # from: Symbolic Math with Python, to: d13 12/22 最終個別試験(Attention of LLM)
   :to: 6
 - :from: 2
   # from: アナウンス, link, to: d1_0922 initial
   :to: 7
 - :from: 1
-  # from: Bundler and TDD, to: d2_0929 対数
+  # from: Symbolic Math with Python, to: d2_0929 対数
   :to: 8
 - :from: 8
   # from: d2_0929 対数, to: d3 1006 微積分
   :to: 9
 - :from: 1
-  # from: Bundler and TDD, to: d4_1013:LA numpy(乳がん)
+  # from: Symbolic Math with Python, to: d4_1013:LA numpy(乳がん)
   :to: 10
 - :from: 10
   # from: d4_1013:LA numpy(乳がん), to: d5_1020:LA sympy(QR-SVD)
   :to: 11
 - :from: 1
-  # from: Bundler and TDD, to: d6 1027 : 数式処理 (line distance)
+  # from: Symbolic Math with Python, to: d6 1027 : 数式処理 (line distance)
   :to: 12
 - :from: 12
   # from: d6 1027 : 数式処理 (line distance), to: d7 1110 : 数式処理-II
@@ -185,7 +185,7 @@
   # from: d7 1110 : 数式処理-II, to: d7 past exams
   :to: 14
 - :from: 1
-  # from: Bundler and TDD, to: d8 1117 : ペア試験リハーサル
+  # from: Symbolic Math with Python, to: d8 1117 : ペア試験リハーサル
   :to: 15
 - :from: 15
   # from: d8 1117 : ペア試験リハーサル, to: d9 1124 : ペア試験
