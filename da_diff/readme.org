@@ -20,8 +20,8 @@
 過去問から適当に選んで，２，３年度分を出す．
 あるいは，[[file:./q4_diff.ipynb]]をpythonで解く．
 
-| おすすめの問題 | [[file:./q4_diff.ipynb]]     |
-| q4の解答例     | [[file:./q4_diff_ans.ipynb]] |
+| おすすめ問題   | [[file:./q4_diff.ipynb]]     | [[https://github.com/daddygongon/symbolic_math_public/blob/main/da_diff/q4_diff.ipynb][github]] |
+| そのq4の解答例 | [[file:./q4_diff_ans.ipynb]] | [[https://github.com/daddygongon/symbolic_math_public/blob/main/da_diff/q4_diff_ans.ipynb][github]] |
 
 # | 参考資料     | file:./25_final_ref.pdf |        |
 # | 解答例               | [[file:./25_final_ans.pdf]] | [[https://github.com/daddygongon/symbolic_math_public/blob/main/d6_eq_manip/gw5_line_distance_ans.ipynb][github]] |
