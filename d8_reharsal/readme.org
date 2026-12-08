@@ -10,12 +10,12 @@
 #+MACRO: dummy_link @@html:<a href="#">$1</a>@@
 
 # for style.css, never move from here
-[[../d7_old_exams/readme.html][prev_button]]
-[[../canvas.html][up_button]]
-[[../d0_anounce/readme.html][next_button]]
+[[file:../d7_old_exams/readme.html][prev_button]]
+[[file:../canvas.html][up_button]]
+[[file:../d9_mid_term_exam/readme.html][next_button]]
 # for a real link rewrite usual [[\url][]]
 
-# | [[file:./dummy_icon.png]]
+| [[file:./dummy_icon.png]]
 * 今週提出の課題
 | グループ課題 | [[file:./25_final.ipynb]]     | [[file:./25_final.pdf]] | [[https://github.com/daddygongon/symbolic_math_public/blob/main/d8_reharsal/25_final.ipynb][github]] |
 | 参考資料     | [[file:./25_final_ref.pdf]]   |                     |        |

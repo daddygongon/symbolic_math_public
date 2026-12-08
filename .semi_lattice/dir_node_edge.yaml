@@ -1,54 +1,89 @@
 ---
 :nodes:
 - :id: 1
-  :name: hyper_card/
-  :type: dir
+  :name: Bundler and TDD
+  :type: stack
   :file_path: "."
 - :id: 2
   :name: アナウンス, link
   :type: icon
   :file_path: d0_anounce/readme.html
-  :icon_path: d0_anounce/dummy_icon.png
+  :icon_path: ".semi_lattice/icons/folder.png"
 - :id: 3
+  :name: 'd10 1101 : 合成関数の微分'
+  :type: icon
+  :file_path: d10_diff/readme.html
+  :icon_path: ".semi_lattice/icons/folder.png"
+- :id: 4
+  :name: d11 12/8 回帰から判別へ
+  :type: icon
+  :file_path: d11_regression/readme.html
+  :icon_path: d11_regression/dummy_icon.png
+- :id: 5
+  :name: d12 attentionメカニズム
+  :type: icon
+  :file_path: d12_attention/readme.html
+  :icon_path: d12_attention/dummy_icon.png
+- :id: 6
+  :name: d13 12/22 最終個別試験
+  :type: icon
+  :file_path: d13_final_exam/readme.html
+  :icon_path: d13_final_exam/dummy_icon.png
+- :id: 7
   :name: d1_0922 initial
   :type: icon
   :file_path: d1_init/readme.html
   :icon_path: d1_init/d1_init.001.png
-- :id: 4
+- :id: 8
   :name: d2_0929 対数
   :type: icon
   :file_path: d2_log/readme.html
-  :icon_path: d2_log/d2_log_head.png
-- :id: 5
+  :icon_path: d2_log/dummy_icon.png
+- :id: 9
   :name: d3 1006 微積分
   :type: icon
   :file_path: d3_diff_int/readme.html
-  :icon_path: d3_diff_int/d3_diff_int_head.png
-- :id: 6
-  :name: d4 1013 la_breast_cancer
+  :icon_path: d3_diff_int/dummy_icon.png
+- :id: 10
+  :name: d4_1013:線形代数LA_numpy(Breast Cancer Detect)
   :type: icon
   :file_path: d4_la_breast_cancer/readme.html
   :icon_path: d4_la_breast_cancer/dummy_icon.png
-- :id: 7
-  :name: d5 1020 la_basic
+- :id: 11
+  :name: d5_1020:線形代数LA_sympy (QR vs SVD)
   :type: icon
   :file_path: d5_la_basic/readme.html
   :icon_path: d5_la_basic/draw_four_spaces.004.png
-- :id: 8
-  :name: d6 1027 数式変形-I
+- :id: 12
+  :name: 'd6 1027 : 数式処理 (line distance)'
   :type: icon
   :file_path: d6_eq_manip/readme.html
   :icon_path: d6_eq_manip/dummy_icon.png
-- :id: 9
-  :name: d7 1110 数式変形-II
+- :id: 13
+  :name: 'd6 1110 : 数式処理-II'
   :type: icon
   :file_path: d7_eq_manip_2/readme.html
-  :icon_path: d7_eq_mainp_2/dummy_icon.png
-- :id: 10
-  :name: d7 過去問
+  :icon_path: ".semi_lattice/icons/folder.png"
+- :id: 14
+  :name: d7 old exams
   :type: icon
   :file_path: d7_old_exams/readme.html
-  :icon_path: d7_old_exams/dummy_icon.png
+  :icon_path: ".semi_lattice/icons/folder.png"
+- :id: 15
+  :name: 'd8 1117 : ペア試験リハーサル'
+  :type: icon
+  :file_path: d8_reharsal/readme.html
+  :icon_path: ".semi_lattice/icons/folder.png"
+- :id: 16
+  :name: 'd9 1124 : ペア試験'
+  :type: icon
+  :file_path: d9_mid_term_exam/readme.html
+  :icon_path: ".semi_lattice/icons/folder.png"
+- :id: 17
+  :name: 26_pair
+  :type: icon
+  :file_path: d9_mid_term_exam/26_pair.html
+  :icon_path: ".semi_lattice/icons/folder.png"
 :edges:
 - :from: 1
   :to: 2
@@ -68,3 +103,17 @@
   :to: 9
 - :from: 1
   :to: 10
+- :from: 1
+  :to: 11
+- :from: 1
+  :to: 12
+- :from: 1
+  :to: 13
+- :from: 1
+  :to: 14
+- :from: 1
+  :to: 15
+- :from: 1
+  :to: 16
+- :from: 16
+  :to: 17

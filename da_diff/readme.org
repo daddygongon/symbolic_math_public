@@ -1,0 +1,29 @@
+#+OPTIONS: ^:{}
+#+STARTUP: indent nolineimages overview num
+#+TITLE: d10 1101 : 合成関数の微分
+#+AUTHOR: Shigeto R. Nishitani
+#+EMAIL:     (concat "shigeto_nishitani@mac.com")
+#+LANGUAGE:  jp
+#+OPTIONS:   H:4 toc:t num:2
+#+SETUPFILE: https://fniessen.github.io/org-html-themes/org/setup/html-theme-readtheorg.setup
+#+HTML_HEAD: <link rel="stylesheet" type="text/css" href=".style_w_link_button.css" />
+#+MACRO: dummy_link @@html:<a href="#">$1</a>@@
+
+# for style.css, never move from here
+[[file:../d0_anounce/readme.html][prev_button]]
+[[file:../canvas.html][up_button]]
+[[file:../d11_regression/readme.html][next_button]]
+# for a real link rewrite usual [[\url][]]
+
+| [[file:./dummy_icon.png]]
+* 今週提出の課題
+過去問から適当に選んで，２，３年度分を出す．
+あるいは，[[file:./q4_diff.ipynb]]をpythonで解く．
+
+| おすすめの問題 | [[file:./q4_diff.ipynb]]     |
+| q4の解答例     | [[file:./q4_diff_ans.ipynb]] |
+
+# | 参考資料     | file:./25_final_ref.pdf |        |
+# | 解答例               | [[file:./25_final_ans.pdf]] | [[https://github.com/daddygongon/symbolic_math_public/blob/main/d6_eq_manip/gw5_line_distance_ans.ipynb][github]] |
+
+

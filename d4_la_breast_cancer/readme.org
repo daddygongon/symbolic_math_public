@@ -9,9 +9,9 @@
 #+MACRO: dummy_link @@html:<a href="#">$1</a>@@
 
 # for style.css, never move from here
-[[../d3_diff_int/readme.html][prev_button]]
-[[../canvas.html][up_button]]
-[[../d5_la_basic/readme.html][next_button]]
+[[file:../d3_diff_int/readme.html][prev_button]]
+[[file:../canvas.html][up_button]]
+[[file:../d5_la_basic/readme.html][next_button]]
 # for a real link rewrite usual [[\url][]]
 
 * 今週提出課題

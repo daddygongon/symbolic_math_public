@@ -1,12 +1,12 @@
 ---
 :nodes:
 - :id: 1
-  :name: hyper_card/
-  :type: dir
+  :name: Bundler and TDD
+  :type: stack
   :file_path: "."
   :icon_path:
-  :x: 233
-  :y: 297
+  :x: 237
+  :y: 260
   :color: green
   :fixed: true
 - :id: 2
@@ -14,131 +14,179 @@
   :type: icon
   :file_path: d0_anounce/readme.html
   :icon_path: d0_anounce/dummy_icon.png
-  :x: 104
-  :y: 138
+  :x: 126
+  :y: 146
   :color: green
   :fixed: true
 - :id: 3
+  :name: 'd10 1101 : 合成関数の微分'
+  :type: icon
+  :file_path: da_diff/readme.html
+  :icon_path: da_diff/dummy_icon.png
+  :x: 207
+  :y: 496
+  :color: green
+  :fixed: true
+- :id: 4
+  :name: d11 12/8 回帰から判別へ
+  :type: icon
+  :file_path: db_regression/readme.html
+  :icon_path: db_regression/dummy_icon.png
+  :x: 356
+  :y: 514
+  :color: green
+  :fixed: true
+- :id: 5
+  :name: d12 attentionメカニズム
+  :type: icon
+  :file_path: dc_attention/readme.html
+  :icon_path: ".semi_lattice/icons/folder.png"
+  :x: 501
+  :y: 533
+  :color: green
+  :fixed: true
+- :id: 6
+  :name: d13 12/22 最終個別試験(Attention of LLM)
+  :type: icon
+  :file_path: dd_final_exam/readme.html
+  :icon_path: ".semi_lattice/icons/folder.png"
+  :x: 182
+  :y: 392
+  :color: green
+  :fixed: true
+- :id: 7
   :name: d1_0922 initial
   :type: icon
   :file_path: d1_init/readme.html
   :icon_path: d1_init/d1_init.001.png
-  :x: 91
-  :y: 249
+  :x: 167
+  :y: 58
   :color: green
   :fixed: true
-- :id: 4
+- :id: 8
   :name: d2_0929 対数
   :type: icon
   :file_path: d2_log/readme.html
   :icon_path: d2_log/dummy_icon.png
   :x: 324
-  :y: 123
+  :y: 55
   :color: green
   :fixed: true
-- :id: 5
+- :id: 9
   :name: d3 1006 微積分
   :type: icon
   :file_path: d3_diff_int/readme.html
   :icon_path: d3_diff_int/dummy_icon.png
-  :x: 471
-  :y: 123
-  :color: green
-  :fixed: true
-- :id: 6
-  :name: d4 1013 la_breast_cancer
-  :type: icon
-  :file_path: d4_la_breast_cancer/readme.html
-  :icon_path: d4_la_breast_cancer/dummy_icon.png
-  :x: 484
-  :y: 254
-  :color: green
-  :fixed: true
-- :id: 7
-  :name: d5 1020 la_basic
-  :type: icon
-  :file_path: d5_la_basic/readme.html
-  :icon_path: d5_la_basic/draw_four_spaces.004.png
-  :x: 664
-  :y: 252
-  :color: green
-  :fixed: true
-- :id: 8
-  :name: d6 1027 数式変形-I
-  :type: icon
-  :file_path: d6_eq_manip/readme.html
-  :icon_path: d6_eq_manip/dummy_icon.png
-  :x: 402
-  :y: 406
-  :color: green
-  :fixed: true
-- :id: 9
-  :name: d7 1110 数式変形-II
-  :type: icon
-  :file_path: d7_eq_manip_2/readme.html
-  :icon_path: d7_eq_mainp_2/dummy_icon.png
-  :x: 535
-  :y: 409
+  :x: 461
+  :y: 58
   :color: green
   :fixed: true
 - :id: 10
-  :name: d7 過去問
+  :name: d4_1013:LA numpy(乳がん)
   :type: icon
-  :file_path: d7_old_exams/readme.html
-  :icon_path: d7_old_exams/dummy_icon.png
-  :x: 620
-  :y: 471
+  :file_path: d4_la_breast_cancer/readme.html
+  :icon_path: d4_la_breast_cancer/dummy_icon.png
+  :x: 491
+  :y: 159
   :color: green
   :fixed: true
 - :id: 11
-  :name: d8 ペア試験リハ
+  :name: d5_1020:LA sympy(QR-SVD)
   :type: icon
-  :file_path: d8_reharsal/readme.html
-  :icon_path: d8_reharsal/dummy_icon.png
-  :x: 271
-  :y: 436
+  :file_path: d5_la_basic/readme.html
+  :icon_path: d5_la_basic/draw_four_spaces.004.png
+  :x: 666
+  :y: 163
   :color: green
   :fixed: true
 - :id: 12
-  :name: d9 ペア試験
+  :name: 'd6 1027 : 数式処理 (line distance)'
+  :type: icon
+  :file_path: d6_eq_manip/readme.html
+  :icon_path: d6_eq_manip/dummy_icon.png
+  :x: 414
+  :y: 258
+  :color: green
+  :fixed: true
+- :id: 13
+  :name: 'd7 1110 : 数式処理-II'
+  :type: icon
+  :file_path: d7_eq_manip_2/readme.html
+  :icon_path: d7_eq_manip_2/dummy_icon.png
+  :x: 587
+  :y: 280
+  :color: green
+  :fixed: true
+- :id: 14
+  :name: d7 past exams
+  :type: icon
+  :file_path: d7_past_exams/readme.html
+  :icon_path: d7_past_exams/dummy_icon.png
+  :x: 723
+  :y: 295
+  :color: green
+  :fixed: true
+- :id: 15
+  :name: 'd8 1117 : ペア試験リハーサル'
+  :type: icon
+  :file_path: d8_reharsal/readme.html
+  :icon_path: d8_reharsal/dummy_icon.png
+  :x: 405
+  :y: 372
+  :color: green
+  :fixed: true
+- :id: 16
+  :name: 'd9 1124 : ペア試験'
   :type: icon
   :file_path: d9_mid_term_exam/readme.html
-  :icon_path: d8_reharsal/dummy_icon.png
-  :x: 268
-  :y: 522
+  :icon_path: d9_mid_term_exam/dummy_icon.png
+  :x: 561
+  :y: 392
   :color: green
   :fixed: true
 :edges:
 - :from: 1
-  # from: hyper_card/, to: アナウンス, link
+  # from: Bundler and TDD, to: アナウンス, link
   :to: 2
-- :from: 2
-  # from: アナウンス, link, to: d1_0922 initial
+- :from: 6
+  # from: d13 12/22 最終個別試験(Attention of LLM), to: d10 1101 : 合成関数の微分
   :to: 3
-- :from: 1
-  # from: hyper_card/, to: d2_0929 対数
+- :from: 3
+  # from: d10 1101 : 合成関数の微分, to: d11 12/8 回帰から判別へ
   :to: 4
 - :from: 4
-  # from: d2_0929 対数, to: d3 1006 微積分
+  # from: d11 12/8 回帰から判別へ, to: d12 attentionメカニズム
   :to: 5
 - :from: 1
-  # from: hyper_card/, to: d4 1013 la_breast_cancer
+  # from: Bundler and TDD, to: d13 12/22 最終個別試験(Attention of LLM)
   :to: 6
-- :from: 6
-  # from: d4 1013 la_breast_cancer, to: d5 1020 la_basic
+- :from: 2
+  # from: アナウンス, link, to: d1_0922 initial
   :to: 7
 - :from: 1
-  # from: hyper_card/, to: d6 1027 数式変形-I
+  # from: Bundler and TDD, to: d2_0929 対数
   :to: 8
 - :from: 8
-  # from: d6 1027 数式変形-I, to: d7 1110 数式変形-II
+  # from: d2_0929 対数, to: d3 1006 微積分
   :to: 9
-- :from: 9
-  # from: d7 1110 数式変形-II, to: d7 過去問
-  :to: 10
 - :from: 1
-  # from: hyper_card/, to: d8 ペア試験リハ
+  # from: Bundler and TDD, to: d4_1013:LA numpy(乳がん)
+  :to: 10
+- :from: 10
+  # from: d4_1013:LA numpy(乳がん), to: d5_1020:LA sympy(QR-SVD)
   :to: 11
-- :from: 11
-  # from: d8 ペア試験リハ, to: d9 ペア試験
+- :from: 1
+  # from: Bundler and TDD, to: d6 1027 : 数式処理 (line distance)
   :to: 12
+- :from: 12
+  # from: d6 1027 : 数式処理 (line distance), to: d7 1110 : 数式処理-II
+  :to: 13
+- :from: 13
+  # from: d7 1110 : 数式処理-II, to: d7 past exams
+  :to: 14
+- :from: 1
+  # from: Bundler and TDD, to: d8 1117 : ペア試験リハーサル
+  :to: 15
+- :from: 15
+  # from: d8 1117 : ペア試験リハーサル, to: d9 1124 : ペア試験
+  :to: 16
