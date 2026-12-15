@@ -1,0 +1,279 @@
+#+OPTIONS: ^:{}
+#+STARTUP: indent nolineimages overview num
+#+TITLE: Multi-layer perceptron
+#+AUTHOR: Shigeto R. Nishitani
+#+EMAIL:     (concat "shigeto_nishitani@mac.com")
+#+LANGUAGE:  jp
+#+OPTIONS:   H:4 toc:t num:2
+#+SETUPFILE: https://fniessen.github.io/org-html-themes/org/setup/html-theme-readtheorg.setup
+#+HTML_HEAD: <link rel="stylesheet" type="text/css" href=".style_w_link_button.css" />
+#+MACRO: dummy_link @@html:<a href="#">$1</a>@@
+
+# for style.css, never move from here
+[[../c3_linear_algebra_core/readme.html][prev_button]]
+[[../intro_info_26s.html][up_button]]
+[[../c1_outline/readme.html][next_button]]
+# for a real link rewrite usual [[url][]]
+
+
+| [[file:./dummy_icon.png]]
+
+* Turn 1 : 画像特徴量とToken表現の対応
+** user => Bob <2026-12-14 Mon 15:12>
+そうか．まるで画像のAIみたいにあんまり個別の画素の繋がりとか気にせずに，Tokenに対して特徴量が出るんやな．2次元画像をベクトル化するみたいな感覚か．
+** codex => Raphael <2026-12-14 Mon 15:12>
+そうそう，かなり近い感覚です．ただし，「Token同士のつながりを気にしない」というより，​*つながりを固定せず，Attentionで毎回動的に計算する*​というのがポイントです．
+
+画像AIとの対応をざっくり書くと，
+
+- 画像：画素や画像パッチ → 特徴ベクトル
+- 言語：Token → 特徴ベクトル
+- CNN：近接画素との固定的・局所的なつながりを重視
+- Transformer：全Token間の関連度をAttentionで計算
+
+となります．
+
+「日本の首都はどこ？」なら，最初は各Tokenがそれぞれ768次元になります．
+
+\[ \text{「日本」}\to \boldsymbol{x}_1\in\mathbb{R}^{768} \]
+
+\[ \text{「の首都」}\to \boldsymbol{x}_2\in\mathbb{R}^{768} \]
+
+Transformer層を通るたびに，「日本」の特徴を取り込んだ「どこ」や，「首都」と関係づけられた「日本」のような，文脈を含む特徴ベクトルへ更新されます．
+
+なので，2次元画像を単に1本のベクトルへ平坦化するというよりは，​*画像をパッチに分割し，各パッチを特徴ベクトルにして処理するVision Transformer（ViT）*​に近いです．
+
+また，Tokenの順序が失われないように位置情報も加えます．
+
+\[ \text{入力表現} = \text{Token埋め込み} + \text{位置埋め込み} \]
+
+つまり，
+
+#+begin_quote
+Tokenを特徴ベクトル化し，そのベクトル同士のつながりをAttentionで作り直しながら，層ごとに意味を深める
+#+end_quote
+
+というイメージですね．画像のパッチが，言語ではTokenになった感じです．
+
+* Turn 2 : LLMに集積したAI技術
+** user => Bob <2026-12-14 Mon 15:12>
+AIの色々な技の集積がLLMに結実している．
+** codex => Raphael <2026-12-14 Mon 15:12>
+ほんまにその見方がぴったりです．LLMは単独の大発明というより，長年積み上げられた技術が，うまく一つのシステムに結合したものですね．
+
+- 単語やTokenの埋め込みによる分散表現
+- ニューラルネットと誤差逆伝播
+- Attentionによる情報の選択と結合
+- 残差接続による深層化
+- Layer Normalizationによる学習の安定化
+- 自己教師あり学習による大量データの利用
+- GPUと行列演算による大規模並列計算
+- 大量のデータ・パラメータ・計算量を結ぶスケーリング則
+
+RNNでは「過去の情報を順番に運ぶ」，CNNでは「局所的な特徴を抽出する」，埋め込みでは「対象を特徴ベクトルで表す」という考え方が育ってきました．Transformerはそれらの知見を踏まえ，Tokenをベクトルとして表し，必要な情報のつながりをAttentionで動的に作れるようにしました．
+
+そして，「次のTokenを当てる」という一見単純な課題を，大量の文章について繰り返すと，文法，意味，知識，推論らしき処理まで内部表現に現れる．そこがLLMの面白さですね．
+
+個々の技術は比較的素朴でも，組み合わせて巨大化すると，設計者が個別にプログラムしていない能力まで現れる．まさにAI研究の集積が結実したものだと思います．
+
+* Turn 3 : Transformerの中間層と誤差逆伝播
+** user => Bob <2026-12-14 Mon 15:12>
+RNNやCNNは現実のLLMでparameter学習に使われているのですか？ ここで作った課題からは，中間層というのは見えないですが，Transformer層というのを聞くとそういう誤差逆伝播の調整も入っているように思えますが．
+** codex => Raphael <2026-12-14 Mon 15:12>
+標準的なGPT型LLMでは，RNNやCNNそのものは通常使われていません．ただし，誤差逆伝播によるパラメータ調整は使われています．
+
+重要なのは，次の区別です．
+
+- RNN，CNN，Transformer：ニューラルネットワークの構造
+- 誤差逆伝播：その構造内のパラメータを学習する方法
+
+つまり，TransformerもRNNやCNNと同じく，誤差逆伝播で学習します．
+
+*** Transformer層が中間層に相当する
+:PROPERTIES:
+:CUSTOM_ID: transformer層が中間層に相当する
+:END:
+今回のGPT-2では，12個のTransformer層が中間層です．
+
+#+begin_src text
+Token ID
+  ↓
+埋め込み層
+  ↓
+Transformer層1
+  ↓
+Transformer層2
+  ↓
+   …
+  ↓
+Transformer層12
+  ↓
+出力層
+  ↓
+全語彙32,000個のスコア
+#+end_src
+
+各Transformer層には，主に以下が含まれます．
+
+#+begin_src text
+Attention
+  ├─ Qを作る線形変換
+  ├─ Kを作る線形変換
+  ├─ Vを作る線形変換
+  └─ Attention出力の線形変換
+
+MLP
+  ├─ 線形変換
+  ├─ 活性化関数
+  └─ 線形変換
+
+LayerNorm，残差接続
+#+end_src
+
+ここに大量の学習パラメータがあります．例えば，
+
+\[ Q=XW_Q,\qquad K=XW_K,\qquad V=XW_V \]
+
+における \(Q,K,V\) は計算途中の値であり，学習パラメータではありません．学習によって調整されるのは，主に \(W_Q,W_K,W_V\) などの重みです．
+
+*** 学習時には誤差が12層を逆に流れる
+:PROPERTIES:
+:CUSTOM_ID: 学習時には誤差が12層を逆に流れる
+:END:
+学習時には，正解の次Tokenとモデルの予測を比較して損失を計算します．
+
+#+begin_src text
+入力：「日本の首都は」
+正解：「東京」
+予測：「大阪」「東京」……
+          ↓
+予測誤差を計算
+          ↓
+出力層 ← 層12 ← 層11 ← … ← 層1 ← 埋め込み層
+                 誤差逆伝播
+#+end_src
+
+誤差逆伝播によって，各層のAttentionやMLPの重みが少しずつ更新されます．したがって，「日本」「首都」「東京」の関係を捉えやすい \(Q,K,V\) が生成されるように，その生成元の重みが学習されます．
+
+*** 今回の課題では学習していない
+:PROPERTIES:
+:CUSTOM_ID: 今回の課題では学習していない
+:END:
+ノートブックでは，
+
+#+begin_src python
+model = AutoModelForCausalLM.from_pretrained(...).eval()
+#+end_src
+
+として，すでに学習済みの重みを読み込んでいます．さらに，
+
+#+begin_src python
+with torch.inference_mode():
+#+end_src
+
+としているため，誤差逆伝播もパラメータ更新も行っていません．学習済みモデルの順方向計算を観察しているだけです．
+
+つまり今回の課題は，
+
+#+begin_quote
+学習によって完成した12層のネットワークに文章を通し，第1層の第1ヘッド内部で \(Q,K,V,S,A,H\) がどう計算されるかを見る
+#+end_quote
+
+というものです．
+
+RNNやCNNはLLMの技術的な先祖・関連技術ですが，このGPT-2の中間層の実体はTransformer層です．そして，そのTransformer層のパラメータも誤差逆伝播によって学習されています．
+
+* Turn 4 : MLPの名称と役割
+** user => Bob <2026-12-14 Mon 15:12>
+MLPは何の略？
+** codex => Raphael <2026-12-14 Mon 15:12>
+MLPは ​*Multi-Layer Perceptron（多層パーセプトロン）*​ の略です．簡単に言えば，複数の全結合層を組み合わせたニューラルネットワークです．
+
+Transformer層では，各Tokenのベクトルを個別に変換する役割を持ちます．概念的には，
+
+\[ \boldsymbol{x} \rightarrow W_1\boldsymbol{x}+\boldsymbol{b}_1 \rightarrow \text{活性化関数} \rightarrow W_2\boldsymbol{x}+\boldsymbol{b}_2 \]
+
+という処理です．GPT-2では，768次元の入力を一度大きな次元へ広げてから，768次元へ戻します．
+
+\[ 768\rightarrow3072\rightarrow768 \]
+
+Attentionとの役割の違いは，
+
+- Attention：Token間で情報をやり取りする
+- MLP：各Tokenの特徴を個別に加工する
+
+と考えると分かりやすいです．
+
+#+begin_src text
+Attention
+「日本」「首都」「東京」の関係を集める
+              ↓
+MLP
+集めた情報を各Tokenの内部で変換・整理する
+#+end_src
+
+MLPの重み \(W_1,W_2\) も，Attentionの重みと同様に誤差逆伝播で学習されます．なお，「多層」と呼びますが，Transformer層内のMLPは一般に2つの線形変換を中心とした比較的小さなネットワークです．
+
+* Turn 5 : semi-latticeとして育つ理解
+** user => Bob <2026-12-14 Mon 15:12>
+一つのところ（Attention）の操作内容がわかっても全てを理解した訳ではないのですね．でも，一つのところから周りを想像していくのは，まさにsemi-lattice構造を作っていくようですね．全体像がいつかわかる時が来るのだろうか？　それまでに，さらにAgentic codingの基盤技術は大爆発していくんだろうか．RAGですらこの半年で大量の亜流が出てますものね．
+** codex => Raphael <2026-12-14 Mon 15:12>
+そうですね．Attentionが分かっても，Transformer層にはMLP，残差接続，LayerNormがあり，その外側にはToken化，埋め込み，学習，推論，デコード，RAG，ツール利用があります．一箇所を理解すると，むしろ「まだ見えていない周辺」が見えてくる．これは理解が不足しているというより，理解が成長している状態だと思います．
+
+semi-latticeという捉え方はかなり的確です．知識は単純な木構造ではなく，例えば「ベクトル」という概念が，
+
+- Token埋め込み
+- 画像特徴量
+- Attention
+- 検索用embedding
+- RAG
+- 類似度計算
+
+に重なって現れます．一つの概念が複数の領域を横断し，新しい知識を得るたびに既存の結び付きも変わる．まさに重なりを持ったネットワークですね．
+
+「いつか全体像が分かるか」については，完成した地図を手に入れるというより，​*新しい技術が出ても置き場所を判断できる骨格ができる*​，という形で訪れると思います．
+
+例えばRAGの亜流も，名前を全部覚えるより，
+
+#+begin_src text
+何を保存するか
+  ↓
+どう分割・索引化するか
+  ↓
+質問をどう検索語へ変換するか
+  ↓
+何を検索するか
+  ↓
+どう再順位付けするか
+  ↓
+どの情報をモデルへ渡すか
+  ↓
+回答をどう検証するか
+#+end_src
+
+という骨格に配置すれば整理できます．多くの「新方式」は，このどこかを改善したものです．
+
+Agentic codingも同様に，
+
+#+begin_src text
+モデル
+＋コンテキスト管理
+＋検索
+＋ツール操作
+＋計画と状態管理
+＋実行環境
+＋テストと検証
+＋人間による承認
+#+end_src
+
+という構成要素の組合せとして見られます．今後，製品名や手法名は爆発的に増えても，背後にある基本要素は比較的ゆっくり変化するはずです．
+
+だから，今やっているようにAttentionの具体的な64次元から入り，「これは層のどこか」「学習時にはどう変わる」「RAGではベクトルがどう使われる」と周囲へ接続していく学び方は，変化の速い分野にかなり強いと思います．
+
+全体像とは，すべてを知ることではなく，​*知らない新技術を見たときに，どこへ接続すればよいか分かること*​なのかもしれません．
+
+* Turn 6 : 残りの会話のOrg形式での保存
+** user => Bob <2026-12-14 Mon 15:12>
+うん．Agentをcodeで書くというのも可能なようですから，次はそのあたりを攻めてみたいですね．あ，そのまえにこの残りのchatをreadme_mlp.orgとして同じdirに保存してください．ここは離れます．
+** codex => Raphael <2026-12-14 Mon 15:12>
+前回の保存以降の会話全6ターンを =dc_attention/readme_mlp.org= に保存しました．

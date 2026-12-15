@@ -40,7 +40,7 @@
   :name: d12 attentionメカニズム
   :type: icon
   :file_path: dc_attention/readme.html
-  :icon_path: ".semi_lattice/icons/folder.png"
+  :icon_path: dc_attention/dummy_icon.png
   :x: 501
   :y: 533
   :color: green

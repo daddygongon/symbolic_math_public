@@ -1,0 +1,683 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"
+"http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="jp" xml:lang="jp">
+<head>
+<!-- 2026-12-14 Mon 15:15 -->
+<meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>d7-9 bundle, thor, minitest</title>
+<meta name="author" content="Shigeto R. Nishitani" />
+<meta name="generator" content="Org Mode" />
+<link rel="stylesheet" type="text/css" href="https://fniessen.github.io/org-html-themes/src/readtheorg/css/htmlize.css"/>
+<link rel="stylesheet" type="text/css" href="https://fniessen.github.io/org-html-themes/src/readtheorg/css/readtheorg.css"/>
+<link rel="stylesheet" type="text/css" href="https://fniessen.github.io/org-html-themes/src/readtheorg/css/code-copy.css"/>
+<link rel="stylesheet" type="text/css" href="https://fniessen.github.io/org-html-themes/src/readtheorg/css/search.css"/>
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/2.1.3/jquery.min.js"></script>
+<script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.4/js/bootstrap.min.js"></script>
+<script type="text/javascript" src="https://fniessen.github.io/org-html-themes/src/vendor/stickytableheaders/jquery.stickytableheaders.min.js"></script>
+<script type="text/javascript" src="https://fniessen.github.io/org-html-themes/src/readtheorg/js/search.js"></script>
+<script type="text/javascript" src="https://fniessen.github.io/org-html-themes/src/readtheorg/js/readtheorg.js"></script>
+<script type="text/javascript" src="https://fniessen.github.io/org-html-themes/src/readtheorg/js/code-copy.js"></script>
+<link rel="stylesheet" type="text/css" href=".style_w_link_button.css" />
+<script>
+  window.MathJax = {
+    tex: {
+      ams: {
+        multlineWidth: '85%'
+      },
+      tags: 'ams',
+      tagSide: 'right',
+      tagIndent: '.8em'
+    },
+    chtml: {
+      scale: 1.0,
+      displayAlign: 'center',
+      displayIndent: '0em'
+    },
+    svg: {
+      scale: 1.0,
+      displayAlign: 'center',
+      displayIndent: '0em'
+    },
+    output: {
+      font: 'mathjax-modern',
+      displayOverflow: 'overflow'
+    }
+  };
+</script>
+
+<script
+  id="MathJax-script"
+  async
+  src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js">
+</script>
+</head>
+<body>
+<div id="content" class="content">
+<h1 class="title">d7-9 bundle, thor, minitest</h1>
+<div id="table-of-contents" role="doc-toc">
+<h2>Table of Contents</h2>
+<div id="text-table-of-contents" role="doc-toc">
+<ul>
+<li><a href="#orgdfea9d6">1. Turn 1 : 1ヘッドが64成分になる理由</a>
+<ul>
+<li><a href="#org0718578">1.1. user =&gt; Bob <span class="timestamp-wrapper"><span class="timestamp">&lt;2026-12-14 Mon 14:53&gt;</span></span></a></li>
+<li><a href="#org809ffc5">1.2. codex =&gt; Raphael <span class="timestamp-wrapper"><span class="timestamp">&lt;2026-12-14 Mon 14:53&gt;</span></span></a></li>
+</ul>
+</li>
+<li><a href="#orgb9baf94">2. Turn 2 : 文章長とベクトル次元の関係</a>
+<ul>
+<li><a href="#orgc30e043">2.1. user =&gt; Bob <span class="timestamp-wrapper"><span class="timestamp">&lt;2026-12-14 Mon 14:53&gt;</span></span></a></li>
+<li><a href="#orgf3add58">2.2. codex =&gt; Raphael <span class="timestamp-wrapper"><span class="timestamp">&lt;2026-12-14 Mon 14:53&gt;</span></span></a></li>
+</ul>
+</li>
+<li><a href="#orge04c777">3. Turn 3 : ヘッド数を決める要因</a>
+<ul>
+<li><a href="#orgbd01e93">3.1. user =&gt; Bob <span class="timestamp-wrapper"><span class="timestamp">&lt;2026-12-14 Mon 14:53&gt;</span></span></a></li>
+<li><a href="#org757878d">3.2. codex =&gt; Raphael <span class="timestamp-wrapper"><span class="timestamp">&lt;2026-12-14 Mon 14:53&gt;</span></span></a></li>
+</ul>
+</li>
+<li><a href="#org964e015">4. Turn 4 : 埋め込み次元の意味</a>
+<ul>
+<li><a href="#org45ee179">4.1. user =&gt; Bob <span class="timestamp-wrapper"><span class="timestamp">&lt;2026-12-14 Mon 14:53&gt;</span></span></a></li>
+<li><a href="#org96bcd38">4.2. codex =&gt; Raphael <span class="timestamp-wrapper"><span class="timestamp">&lt;2026-12-14 Mon 14:53&gt;</span></span></a></li>
+</ul>
+</li>
+<li><a href="#org8c1c547">5. Turn 5 : Transformer層とQKVの関係</a>
+<ul>
+<li><a href="#orga96e67d">5.1. user =&gt; Bob <span class="timestamp-wrapper"><span class="timestamp">&lt;2026-12-14 Mon 14:53&gt;</span></span></a></li>
+<li><a href="#org503914d">5.2. codex =&gt; Raphael <span class="timestamp-wrapper"><span class="timestamp">&lt;2026-12-14 Mon 14:53&gt;</span></span></a></li>
+</ul>
+</li>
+<li><a href="#org1eb32a3">6. Turn 6 : RNNの隠れ層との対応</a>
+<ul>
+<li><a href="#org70f2703">6.1. user =&gt; Bob <span class="timestamp-wrapper"><span class="timestamp">&lt;2026-12-14 Mon 14:53&gt;</span></span></a></li>
+<li><a href="#org6361318">6.2. codex =&gt; Raphael <span class="timestamp-wrapper"><span class="timestamp">&lt;2026-12-14 Mon 14:53&gt;</span></span></a></li>
+</ul>
+</li>
+<li><a href="#orgce12b6c">7. Turn 7 : 各層で行うAttention計算</a>
+<ul>
+<li><a href="#orgf8c4100">7.1. user =&gt; Bob <span class="timestamp-wrapper"><span class="timestamp">&lt;2026-12-14 Mon 14:53&gt;</span></span></a></li>
+<li><a href="#orgfd6a7bb">7.2. codex =&gt; Raphael <span class="timestamp-wrapper"><span class="timestamp">&lt;2026-12-14 Mon 14:53&gt;</span></span></a></li>
+</ul>
+</li>
+<li><a href="#org94796d3">8. Turn 8 : 会話のOrg形式での保存</a>
+<ul>
+<li><a href="#org7425633">8.1. user =&gt; Bob <span class="timestamp-wrapper"><span class="timestamp">&lt;2026-12-14 Mon 14:53&gt;</span></span></a></li>
+<li><a href="#orge4b3cc6">8.2. codex =&gt; Raphael <span class="timestamp-wrapper"><span class="timestamp">&lt;2026-12-14 Mon 14:53&gt;</span></span></a></li>
+</ul>
+</li>
+</ul>
+</div>
+</div>
+<p>
+<a href="../c3_linear_algebra_core/readme.html">prev_button</a>
+<a href="../intro_info_26s.html">up_button</a>
+<a href="../c1_outline/readme.html">next_button</a>
+</p>
+
+
+<table border="2" cellspacing="0" cellpadding="6" rules="groups" frame="hsides">
+
+
+<colgroup>
+<col  class="org-left" />
+</colgroup>
+<tbody>
+<tr>
+<td class="org-left"><img src="./dummy_icon.png" alt="dummy_icon.png" /></td>
+</tr>
+</tbody>
+</table>
+<div id="outline-container-orgdfea9d6" class="outline-2">
+<h2 id="orgdfea9d6"><span class="section-number-2">1.</span> Turn 1 : 1ヘッドが64成分になる理由</h2>
+<div class="outline-text-2" id="text-1">
+</div>
+<div id="outline-container-org0718578" class="outline-3">
+<h3 id="org0718578"><span class="section-number-3">1.1.</span> user =&gt; Bob <span class="timestamp-wrapper"><span class="timestamp">&lt;2026-12-14 Mon 14:53&gt;</span></span></h3>
+<div class="outline-text-3" id="text-1-1">
+<p>
+q11_llm_attention_demo.ipynbの問２でQKVSAHを計算させているけど，64成分になるのはなぜ？
+</p>
+</div>
+</div>
+<div id="outline-container-org809ffc5" class="outline-3">
+<h3 id="org809ffc5"><span class="section-number-3">1.2.</span> codex =&gt; Raphael <span class="timestamp-wrapper"><span class="timestamp">&lt;2026-12-14 Mon 14:53&gt;</span></span></h3>
+<div class="outline-text-3" id="text-1-2">
+<p>
+64成分になるのは，このGPT-2の埋め込み次元768を，12個のAttentionヘッドに分割しているためです．
+</p>
+
+<p>
+\[ d_k=\frac{d_{\mathrm{model}}}{n_{\mathrm{head}}} =\frac{768}{12}=64 \]
+</p>
+
+<p>
+したがって，第1ヘッドだけを取り出す問2では，各トークンの \(Q,K,V\) は64成分です．入力は5トークンなので，形状は次のようになります．
+</p>
+
+<ul class="org-ul">
+<li>\(Q,K,V\)：\(5\times64\)</li>
+<li>\(S=QK^\mathsf{T}/\sqrt{64}\)：\(5\times5\)</li>
+<li>\(A=\operatorname{softmax}(S)\)：\(5\times5\)</li>
+<li>\(H=AV\)：\(5\times64\)</li>
+</ul>
+
+<p>
+つまり，厳密には \(Q,K,V,H\) が各ヘッド内で64成分であり，\(S,A\) は「5個の入力位置どうしの関係」を表すため \(5\times5\) です．
+</p>
+
+<p>
+12ヘッドそれぞれが64成分の結果を作り，最後に連結すると，
+</p>
+
+<p>
+\[ 12\times64=768 \]
+</p>
+
+<p>
+となって，元の埋め込み次元768に戻ります．ノートブック中の
+</p>
+
+<div class="org-src-container">
+<pre class="src src-python"><code><span style="color: #005e8b;">d_k</span> <span style="color: #000000;">=</span> model.config.n_embd <span style="color: #000000;">//</span> n_heads
+</code></pre>
+</div>
+
+<p>
+が，まさに \(768\div12=64\) を計算している箇所です．
+</p>
+</div>
+</div>
+</div>
+<div id="outline-container-orgb9baf94" class="outline-2">
+<h2 id="orgb9baf94"><span class="section-number-2">2.</span> Turn 2 : 文章長とベクトル次元の関係</h2>
+<div class="outline-text-2" id="text-2">
+</div>
+<div id="outline-container-orgc30e043" class="outline-3">
+<h3 id="orgc30e043"><span class="section-number-3">2.1.</span> user =&gt; Bob <span class="timestamp-wrapper"><span class="timestamp">&lt;2026-12-14 Mon 14:53&gt;</span></span></h3>
+<div class="outline-text-3" id="text-2-1">
+<p>
+これって，長い文章になると減るということ？
+</p>
+</div>
+</div>
+<div id="outline-container-orgf3add58" class="outline-3">
+<h3 id="orgf3add58"><span class="section-number-3">2.2.</span> codex =&gt; Raphael <span class="timestamp-wrapper"><span class="timestamp">&lt;2026-12-14 Mon 14:53&gt;</span></span></h3>
+<div class="outline-text-3" id="text-2-2">
+<p>
+いいえ，文章が長くなっても64成分は減りません．64は文章の長さではなく，モデルの設計で固定された「1ヘッド当たりのベクトル次元」です．
+</p>
+
+<p>
+文章が \(N\) トークンになった場合，形状は次のように変わります．
+</p>
+
+<ul class="org-ul">
+<li>\(Q,K,V,H\)：\(N\times64\)</li>
+<li>\(S,A\)：\(N\times N\)</li>
+</ul>
+
+<p>
+例えば100トークンなら，
+</p>
+
+<p>
+\[ Q,K,V,H:\ 100\times64,\qquad S,A:\ 100\times100 \]
+</p>
+
+<p>
+です．増えるのはベクトルの本数と，トークン間の組合せです．各ベクトルの64成分は変わりません．
+</p>
+
+<p>
+特に \(S,A\) は文章長 \(N\) に対して \(N^2\) 個の要素を持つため，文章が長くなるとAttentionの計算量やメモリ使用量が急激に増えます．これが通常のAttentionで長文処理が重くなる主な理由です．
+</p>
+</div>
+</div>
+</div>
+<div id="outline-container-orge04c777" class="outline-2">
+<h2 id="orge04c777"><span class="section-number-2">3.</span> Turn 3 : ヘッド数を決める要因</h2>
+<div class="outline-text-2" id="text-3">
+</div>
+<div id="outline-container-orgbd01e93" class="outline-3">
+<h3 id="orgbd01e93"><span class="section-number-3">3.1.</span> user =&gt; Bob <span class="timestamp-wrapper"><span class="timestamp">&lt;2026-12-14 Mon 14:53&gt;</span></span></h3>
+<div class="outline-text-3" id="text-3-1">
+<p>
+n_headは何で決まる？
+</p>
+</div>
+</div>
+<div id="outline-container-org757878d" class="outline-3">
+<h3 id="org757878d"><span class="section-number-3">3.2.</span> codex =&gt; Raphael <span class="timestamp-wrapper"><span class="timestamp">&lt;2026-12-14 Mon 14:53&gt;</span></span></h3>
+<div class="outline-text-3" id="text-3-2">
+<p>
+\(n_{\text{head}}\) は，モデルを設計するときに人が決めるハイパーパラメータです．学習中や文章の長さによって自動的に変化する値ではありません．
+</p>
+
+<p>
+この日本語GPT-2では，
+</p>
+
+<p>
+\[ d_{\text{model}}=768,\qquad n_{\text{head}}=12 \]
+</p>
+
+<p>
+と設計されているため，1ヘッドの次元は
+</p>
+
+<p>
+\[ d_k=\frac{768}{12}=64 \]
+</p>
+
+<p>
+になります．
+</p>
+
+<p>
+設計時には，主に次の点を考えて \(n_{\text{head}}\) を選びます．
+</p>
+
+<ul class="org-ul">
+<li>\(d_{\text{model}}\) を割り切れること</li>
+<li>複数の異なる関係を並行して捉えられること</li>
+<li>各ヘッドの次元が小さくなりすぎないこと</li>
+<li>計算速度やメモリ効率がよいこと</li>
+</ul>
+
+<p>
+たとえば \(d_{\text{model}}=768\) を固定すると，
+</p>
+
+<table border="2" cellspacing="0" cellpadding="6" rules="groups" frame="hsides">
+
+
+<colgroup>
+<col  class="org-right" />
+
+<col  class="org-right" />
+</colgroup>
+<thead>
+<tr>
+<th scope="col" class="org-right">\(n_{\text{head}}\)</th>
+<th scope="col" class="org-right">1ヘッドの次元</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="org-right">6</td>
+<td class="org-right">128</td>
+</tr>
+
+<tr>
+<td class="org-right">12</td>
+<td class="org-right">64</td>
+</tr>
+
+<tr>
+<td class="org-right">24</td>
+<td class="org-right">32</td>
+</tr>
+</tbody>
+</table>
+
+<p>
+ヘッドを増やせば常に性能が上がるわけではありません．ヘッド数を増やすと別々の観点で情報を参照しやすくなる一方，1ヘッド当たりの表現力は小さくなります．
+</p>
+
+<p>
+なお，学習によって変化するのは各ヘッドの \(Q,K,V\) を作る重みです．ヘッド数そのものは，通常は学習開始から終了まで12のままです．
+</p>
+</div>
+</div>
+</div>
+<div id="outline-container-org964e015" class="outline-2">
+<h2 id="org964e015"><span class="section-number-2">4.</span> Turn 4 : 埋め込み次元の意味</h2>
+<div class="outline-text-2" id="text-4">
+</div>
+<div id="outline-container-org45ee179" class="outline-3">
+<h3 id="org45ee179"><span class="section-number-3">4.1.</span> user =&gt; Bob <span class="timestamp-wrapper"><span class="timestamp">&lt;2026-12-14 Mon 14:53&gt;</span></span></h3>
+<div class="outline-text-3" id="text-4-1">
+<p>
+埋め込み次元って何？　これもhyper parameter?
+</p>
+</div>
+</div>
+<div id="outline-container-org96bcd38" class="outline-3">
+<h3 id="org96bcd38"><span class="section-number-3">4.2.</span> codex =&gt; Raphael <span class="timestamp-wrapper"><span class="timestamp">&lt;2026-12-14 Mon 14:53&gt;</span></span></h3>
+<div class="outline-text-3" id="text-4-2">
+<p>
+はい，埋め込み次元 \(d_{\text{model}}\) も，モデル設計時に決めるハイパーパラメータです．
+</p>
+
+<p>
+埋め込み次元とは，簡単に言えば「各トークンを何個の数値で表現するか」です．このGPT-2では，
+</p>
+
+<p>
+\[ d_{\text{model}}=768 \]
+</p>
+
+<p>
+なので，「日本」や「首都」といった各トークンを768個の数値からなるベクトルで表します．
+</p>
+
+<p>
+\[ \text{「日本」}\longrightarrow [x_1,x_2,\ldots,x_{768}] \]
+</p>
+
+<p>
+768個の数値そのものは学習によって決まりますが，「768個で表す」という大きさは設計者があらかじめ決めます．つまり，
+</p>
+
+<ul class="org-ul">
+<li>埋め込み次元768：ハイパーパラメータ</li>
+<li>768個の具体的な数値：学習されるパラメータ</li>
+</ul>
+
+<p>
+という違いです．
+</p>
+
+<p>
+この768次元のベクトルは，各層を通る間も基本的に768次元のままです．Attentionでは一時的に12ヘッドへ分けられ，
+</p>
+
+<p>
+\[ 768=12\times64 \]
+</p>
+
+<p>
+となります．各ヘッドが64次元で処理した結果を再び連結して，768次元へ戻します．
+</p>
+
+<p>
+埋め込み次元を大きくすると，トークンの意味や文脈をより豊かに表現できる可能性がありますが，モデルのパラメータ数，計算量，必要メモリも増加します．したがって，性能と計算コストのバランスを考えて決められます．
+</p>
+</div>
+</div>
+</div>
+<div id="outline-container-org8c1c547" class="outline-2">
+<h2 id="org8c1c547"><span class="section-number-2">5.</span> Turn 5 : Transformer層とQKVの関係</h2>
+<div class="outline-text-2" id="text-5">
+</div>
+<div id="outline-container-orga96e67d" class="outline-3">
+<h3 id="orga96e67d"><span class="section-number-3">5.1.</span> user =&gt; Bob <span class="timestamp-wrapper"><span class="timestamp">&lt;2026-12-14 Mon 14:53&gt;</span></span></h3>
+<div class="outline-text-3" id="text-5-1">
+<p>
+ここでいう各層はQKVなど？
+</p>
+</div>
+</div>
+<div id="outline-container-org503914d" class="outline-3">
+<h3 id="org503914d"><span class="section-number-3">5.2.</span> codex =&gt; Raphael <span class="timestamp-wrapper"><span class="timestamp">&lt;2026-12-14 Mon 14:53&gt;</span></span></h3>
+<div class="outline-text-3" id="text-5-2">
+<p>
+いいえ．\(Q,K,V,S,A,H\) は「層そのもの」ではなく，各Transformer層の中でAttentionを計算するときに作られる途中の値です．
+</p>
+
+<p>
+このGPT-2では，Transformer層が12層重なっています．各層の中で，おおむね次の処理を行います．
+</p>
+
+<p>
+\[ \text{入力ベクトル} \rightarrow \text{LayerNorm} \rightarrow \text{Attention} \rightarrow \text{残差接続} \rightarrow \text{LayerNorm} \rightarrow \text{MLP} \rightarrow \text{残差接続} \]
+</p>
+
+<p>
+Attention部分の内部が，
+</p>
+
+<p>
+\[ X\rightarrow Q,K,V\rightarrow S\rightarrow A\rightarrow H \]
+</p>
+
+<p>
+です．具体的には，
+</p>
+
+<p>
+\[ Q=XW_Q,\qquad K=XW_K,\qquad V=XW_V \]
+</p>
+
+<p>
+\[ S=\frac{QK^\mathsf{T}}{\sqrt{d_k}},\qquad A=\operatorname{softmax}(S),\qquad H=AV \]
+</p>
+
+<p>
+となります．
+</p>
+
+<p>
+したがって，全体像は次のようになります．
+</p>
+
+<div class="org-src-container">
+<pre class="src src-text"><code>&#12488;&#12540;&#12463;&#12531;
+  &#8595;
+&#22475;&#12417;&#36796;&#12415;&#12505;&#12463;&#12488;&#12523;
+  &#8595;
+Transformer&#31532;1&#23652; &#9472; Attention&#65288;Q,K,V,S,A,H&#65289;&#65291; MLP
+  &#8595;
+Transformer&#31532;2&#23652; &#9472; Attention&#65288;Q,K,V,S,A,H&#65289;&#65291; MLP
+  &#8595;
+       &#8230;
+  &#8595;
+Transformer&#31532;12&#23652; &#9472; Attention&#65288;Q,K,V,S,A,H&#65289;&#65291; MLP
+  &#8595;
+&#27425;&#12488;&#12540;&#12463;&#12531;&#12398;&#12473;&#12467;&#12450;
+</code></pre>
+</div>
+
+<p>
+つまり，\(Q,K,V,S,A,H\) は各層で新しく計算されます．第1層の \(Q\) と第2層の \(Q\) は，入力も重みも異なるため別の値です．
+</p>
+
+<p>
+ノートブックの
+</p>
+
+<div class="org-src-container">
+<pre class="src src-python"><code><span style="color: #005e8b;">layer</span>, <span style="color: #005e8b;">head</span> <span style="color: #000000;">=</span> 0, 0
+</code></pre>
+</div>
+
+<p>
+は，「12層のうち第1層，その中の12ヘッドのうち第1ヘッドを見る」という意味です．
+</p>
+</div>
+</div>
+</div>
+<div id="outline-container-org1eb32a3" class="outline-2">
+<h2 id="org1eb32a3"><span class="section-number-2">6.</span> Turn 6 : RNNの隠れ層との対応</h2>
+<div class="outline-text-2" id="text-6">
+</div>
+<div id="outline-container-org70f2703" class="outline-3">
+<h3 id="org70f2703"><span class="section-number-3">6.1.</span> user =&gt; Bob <span class="timestamp-wrapper"><span class="timestamp">&lt;2026-12-14 Mon 14:53&gt;</span></span></h3>
+<div class="outline-text-3" id="text-6-1">
+<p>
+Transformer層というのは，RNNのhidden layer見たなイメージ？
+</p>
+</div>
+</div>
+<div id="outline-container-org6361318" class="outline-3">
+<h3 id="org6361318"><span class="section-number-3">6.2.</span> codex =&gt; Raphael <span class="timestamp-wrapper"><span class="timestamp">&lt;2026-12-14 Mon 14:53&gt;</span></span></h3>
+<div class="outline-text-3" id="text-6-2">
+<p>
+だいたいはそのイメージでよいです．ただし，RNNの「時刻方向のhidden state」とTransformerの「層方向の表現」は区別すると分かりやすいです．
+</p>
+
+<p>
+RNNでは，文章を左から順番に処理し，隠れ状態 \(h_t\) を次の時刻へ渡します．
+</p>
+
+<p>
+\[ h_t=f(x_t,h_{t-1}) \]
+</p>
+
+<div class="org-src-container">
+<pre class="src src-text"><code>&#26085;&#26412; &#8594; &#12398; &#8594; &#39318;&#37117; &#8594; &#12399; &#8594; &#12393;&#12371;
+       h&#8321; &#8594; h&#8322; &#8594; h&#8323; &#8594; h&#8324; &#8594; h&#8325;
+</code></pre>
+</div>
+
+<p>
+一方，Transformerでは各トークンが768次元のベクトルを持ち，Attentionを使って他の位置の情報を取り込みながら，層ごとに表現を更新します．
+</p>
+
+<p>
+\[ X^{(\ell+1)} =\operatorname{TransformerLayer}_{\ell}(X^{(\ell)}) \]
+</p>
+
+<div class="org-src-container">
+<pre class="src src-text"><code>&#21508;&#12488;&#12540;&#12463;&#12531;&#12398;&#22475;&#12417;&#36796;&#12415;
+        &#8595;
+&#31532;1 Transformer&#23652;&#12391;&#26356;&#26032;
+        &#8595;
+&#31532;2 Transformer&#23652;&#12391;&#26356;&#26032;
+        &#8595;
+       &#8230;
+        &#8595;
+&#31532;12 Transformer&#23652;&#12391;&#26356;&#26032;
+</code></pre>
+</div>
+
+<p>
+したがって，対応関係としては，
+</p>
+
+<ul class="org-ul">
+<li>Transformer層 ≒ 積み重ねたRNNの各hidden layer</li>
+<li>各層が出力する768次元ベクトル ≒ hidden representation</li>
+<li>\(Q,K,V\) など ≒ 各層の内部計算</li>
+</ul>
+
+<p>
+と考えられます．
+</p>
+
+<p>
+大きな違いは，RNNが前の時刻の隠れ状態を順番に受け渡すのに対し，TransformerはAttentionによって複数のトークン間の関係を直接計算する点です．GPTでは未来を見ないようにマスクしますが，参照可能な過去のトークンはAttentionでまとめて扱えます．
+</p>
+
+<p>
+なお，ライブラリで ​<code>output_hidden_states=True</code>​ としたときの ​<code>hidden_states</code>​ は，各Transformer層の前後にある「各トークンの768次元表現」を指します．\(Q,K,V\) は，そのhidden representationから各層内で一時的に作られる値です．
+</p>
+</div>
+</div>
+</div>
+<div id="outline-container-orgce12b6c" class="outline-2">
+<h2 id="orgce12b6c"><span class="section-number-2">7.</span> Turn 7 : 各層で行うAttention計算</h2>
+<div class="outline-text-2" id="text-7">
+</div>
+<div id="outline-container-orgf8c4100" class="outline-3">
+<h3 id="orgf8c4100"><span class="section-number-3">7.1.</span> user =&gt; Bob <span class="timestamp-wrapper"><span class="timestamp">&lt;2026-12-14 Mon 14:53&gt;</span></span></h3>
+<div class="outline-text-3" id="text-7-1">
+<p>
+All you need is attentionでRNNなしのATTENtion計算でlinearlizeしてたと思いますが，これは各transformer層でやってたということですか？
+</p>
+</div>
+</div>
+<div id="outline-container-orgfd6a7bb" class="outline-3">
+<h3 id="orgfd6a7bb"><span class="section-number-3">7.2.</span> codex =&gt; Raphael <span class="timestamp-wrapper"><span class="timestamp">&lt;2026-12-14 Mon 14:53&gt;</span></span></h3>
+<div class="outline-text-3" id="text-7-2">
+<p>
+はい，その理解で合っています．「Attention Is All You Need」では，RNNによる時刻方向の繰り返しを使わず，各Transformer層でAttentionを計算します．
+</p>
+
+<p>
+この日本語GPT-2なら，12個のTransformer層それぞれで，
+</p>
+
+<p>
+\[ X^{(\ell)} \rightarrow Q^{(\ell)},K^{(\ell)},V^{(\ell)} \rightarrow A^{(\ell)} \rightarrow H^{(\ell)} \]
+</p>
+
+<p>
+という計算を行います．各層は固有の学習済み重み \(W_Q^{(\ell)},W_K^{(\ell)},W_V^{(\ell)}\) を持ちます．
+</p>
+
+<p>
+\[ Q^{(\ell)}=X^{(\ell)}W_Q^{(\ell)},\quad K^{(\ell)}=X^{(\ell)}W_K^{(\ell)},\quad V^{(\ell)}=X^{(\ell)}W_V^{(\ell)} \]
+</p>
+
+<p>
+そして，AttentionとMLPを通った出力が次の層への入力になります．
+</p>
+
+<div class="org-src-container">
+<pre class="src src-text"><code>&#22475;&#12417;&#36796;&#12415; X&#8317;&#8304;&#8318;
+  &#8595;
+&#31532;1&#23652;&#65306;Attention &#8594; MLP
+  &#8595; X&#8317;&#185;&#8318;
+&#31532;2&#23652;&#65306;Attention &#8594; MLP
+  &#8595; X&#8317;&#178;&#8318;
+ &#8230;
+  &#8595;
+&#31532;12&#23652;&#65306;Attention &#8594; MLP
+  &#8595; X&#8317;&#185;&#178;&#8318;
+&#27425;&#12488;&#12540;&#12463;&#12531;&#20104;&#28204;
+</code></pre>
+</div>
+
+<p>
+ノートブックで見ているのは，
+</p>
+
+<div class="org-src-container">
+<pre class="src src-python"><code><span style="color: #005e8b;">layer</span>, <span style="color: #005e8b;">head</span> <span style="color: #000000;">=</span> 0, 0
+</code></pre>
+</div>
+
+<p>
+なので，第1層の第1ヘッドだけです．実際には第1層だけでなく，12層すべてで12ヘッドのAttentionが計算されています．
+</p>
+
+<p>
+「並列化」については，次の区別が重要です．
+</p>
+
+<ul class="org-ul">
+<li>RNN：トークンを \(1\rightarrow2\rightarrow3\) と順番に処理する</li>
+<li>Transformerの学習：文章内の全トークンについて，各層のAttentionを行列計算で並列に計算できる</li>
+<li>Transformerの層：第1層の出力が第2層の入力になるので，層同士は順番に計算する</li>
+<li>GPTの文章生成：次のトークンを出してから，それを使ってさらに次を出すため，生成自体はトークンごとに逐次的</li>
+</ul>
+
+<p>
+つまり，「トークン位置方向では並列化できるが，層方向と文章生成方向には順序がある」ということです．また，GPTは原論文のTransformerのうち，未来を見ないCausal Attentionを使うデコーダ型の部分を中心に構成したモデルです．
+</p>
+</div>
+</div>
+</div>
+<div id="outline-container-org94796d3" class="outline-2">
+<h2 id="org94796d3"><span class="section-number-2">8.</span> Turn 8 : 会話のOrg形式での保存</h2>
+<div class="outline-text-2" id="text-8">
+</div>
+<div id="outline-container-org7425633" class="outline-3">
+<h3 id="org7425633"><span class="section-number-3">8.1.</span> user =&gt; Bob <span class="timestamp-wrapper"><span class="timestamp">&lt;2026-12-14 Mon 14:53&gt;</span></span></h3>
+<div class="outline-text-3" id="text-8-1">
+<p>
+このchatをsave-chat-to-orgでdc_attention/readme_transformer_layer.orgに保存して
+</p>
+</div>
+</div>
+<div id="outline-container-orge4b3cc6" class="outline-3">
+<h3 id="orge4b3cc6"><span class="section-number-3">8.2.</span> codex =&gt; Raphael <span class="timestamp-wrapper"><span class="timestamp">&lt;2026-12-14 Mon 14:53&gt;</span></span></h3>
+<div class="outline-text-3" id="text-8-2">
+<p>
+会話全8ターンを <code>dc_attention/readme_transformer_layer.org</code> に保存しました．
+</p>
+</div>
+</div>
+</div>
+</div>
+<div id="postamble" class="status">
+<p class="author">Author: Shigeto R. Nishitani</p>
+<p class="date">Created: 2026-12-14 Mon 15:15</p>
+<p class="validation"><a href="https://validator.w3.org/check?uri=referer">Validate</a></p>
+</div>
+</body>
+</html>

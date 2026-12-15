@@ -1,5 +1,6 @@
 # バックアップ(emacs)や一時ファイルを除外
 - *~
+- .ipynb_checkpoints/
 #- *.tmp
 #- *.bak
 
@@ -18,4 +19,4 @@
 # 特定の拡張子のファイル（key, pdfファイル）を除外
 #- *.org
 - *.key
-- *.pdf
+#- *.pdf

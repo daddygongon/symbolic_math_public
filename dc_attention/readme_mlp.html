@@ -1,0 +1,596 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"
+"http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="jp" xml:lang="jp">
+<head>
+<!-- 2026-12-14 Mon 15:16 -->
+<meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Multi-layer perceptron</title>
+<meta name="author" content="Shigeto R. Nishitani" />
+<meta name="generator" content="Org Mode" />
+<link rel="stylesheet" type="text/css" href="https://fniessen.github.io/org-html-themes/src/readtheorg/css/htmlize.css"/>
+<link rel="stylesheet" type="text/css" href="https://fniessen.github.io/org-html-themes/src/readtheorg/css/readtheorg.css"/>
+<link rel="stylesheet" type="text/css" href="https://fniessen.github.io/org-html-themes/src/readtheorg/css/code-copy.css"/>
+<link rel="stylesheet" type="text/css" href="https://fniessen.github.io/org-html-themes/src/readtheorg/css/search.css"/>
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/2.1.3/jquery.min.js"></script>
+<script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.4/js/bootstrap.min.js"></script>
+<script type="text/javascript" src="https://fniessen.github.io/org-html-themes/src/vendor/stickytableheaders/jquery.stickytableheaders.min.js"></script>
+<script type="text/javascript" src="https://fniessen.github.io/org-html-themes/src/readtheorg/js/search.js"></script>
+<script type="text/javascript" src="https://fniessen.github.io/org-html-themes/src/readtheorg/js/readtheorg.js"></script>
+<script type="text/javascript" src="https://fniessen.github.io/org-html-themes/src/readtheorg/js/code-copy.js"></script>
+<link rel="stylesheet" type="text/css" href=".style_w_link_button.css" />
+<script>
+  window.MathJax = {
+    tex: {
+      ams: {
+        multlineWidth: '85%'
+      },
+      tags: 'ams',
+      tagSide: 'right',
+      tagIndent: '.8em'
+    },
+    chtml: {
+      scale: 1.0,
+      displayAlign: 'center',
+      displayIndent: '0em'
+    },
+    svg: {
+      scale: 1.0,
+      displayAlign: 'center',
+      displayIndent: '0em'
+    },
+    output: {
+      font: 'mathjax-modern',
+      displayOverflow: 'overflow'
+    }
+  };
+</script>
+
+<script
+  id="MathJax-script"
+  async
+  src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js">
+</script>
+</head>
+<body>
+<div id="content" class="content">
+<h1 class="title">Multi-layer perceptron</h1>
+<div id="table-of-contents" role="doc-toc">
+<h2>Table of Contents</h2>
+<div id="text-table-of-contents" role="doc-toc">
+<ul>
+<li><a href="#org743be29">1. Turn 1 : 画像特徴量とToken表現の対応</a>
+<ul>
+<li><a href="#org8e64907">1.1. user =&gt; Bob <span class="timestamp-wrapper"><span class="timestamp">&lt;2026-12-14 Mon 15:12&gt;</span></span></a></li>
+<li><a href="#org62615de">1.2. codex =&gt; Raphael <span class="timestamp-wrapper"><span class="timestamp">&lt;2026-12-14 Mon 15:12&gt;</span></span></a></li>
+</ul>
+</li>
+<li><a href="#orgc075ffe">2. Turn 2 : LLMに集積したAI技術</a>
+<ul>
+<li><a href="#orgee536ae">2.1. user =&gt; Bob <span class="timestamp-wrapper"><span class="timestamp">&lt;2026-12-14 Mon 15:12&gt;</span></span></a></li>
+<li><a href="#orgbf79320">2.2. codex =&gt; Raphael <span class="timestamp-wrapper"><span class="timestamp">&lt;2026-12-14 Mon 15:12&gt;</span></span></a></li>
+</ul>
+</li>
+<li><a href="#org6ce7cd2">3. Turn 3 : Transformerの中間層と誤差逆伝播</a>
+<ul>
+<li><a href="#org0945286">3.1. user =&gt; Bob <span class="timestamp-wrapper"><span class="timestamp">&lt;2026-12-14 Mon 15:12&gt;</span></span></a></li>
+<li><a href="#org781d186">3.2. codex =&gt; Raphael <span class="timestamp-wrapper"><span class="timestamp">&lt;2026-12-14 Mon 15:12&gt;</span></span></a>
+<ul>
+<li><a href="#transformer層が中間層に相当する">Transformer層が中間層に相当する</a></li>
+<li><a href="#学習時には誤差が12層を逆に流れる">学習時には誤差が12層を逆に流れる</a></li>
+<li><a href="#今回の課題では学習していない">今回の課題では学習していない</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li><a href="#org8e46df8">4. Turn 4 : MLPの名称と役割</a>
+<ul>
+<li><a href="#org5b50bf7">4.1. user =&gt; Bob <span class="timestamp-wrapper"><span class="timestamp">&lt;2026-12-14 Mon 15:12&gt;</span></span></a></li>
+<li><a href="#orgb6713e4">4.2. codex =&gt; Raphael <span class="timestamp-wrapper"><span class="timestamp">&lt;2026-12-14 Mon 15:12&gt;</span></span></a></li>
+</ul>
+</li>
+<li><a href="#org9898b7b">5. Turn 5 : semi-latticeとして育つ理解</a>
+<ul>
+<li><a href="#orgb479acd">5.1. user =&gt; Bob <span class="timestamp-wrapper"><span class="timestamp">&lt;2026-12-14 Mon 15:12&gt;</span></span></a></li>
+<li><a href="#org595cd21">5.2. codex =&gt; Raphael <span class="timestamp-wrapper"><span class="timestamp">&lt;2026-12-14 Mon 15:12&gt;</span></span></a></li>
+</ul>
+</li>
+<li><a href="#orgcda8713">6. Turn 6 : 残りの会話のOrg形式での保存</a>
+<ul>
+<li><a href="#org625a9f3">6.1. user =&gt; Bob <span class="timestamp-wrapper"><span class="timestamp">&lt;2026-12-14 Mon 15:12&gt;</span></span></a></li>
+<li><a href="#org101bee7">6.2. codex =&gt; Raphael <span class="timestamp-wrapper"><span class="timestamp">&lt;2026-12-14 Mon 15:12&gt;</span></span></a></li>
+</ul>
+</li>
+</ul>
+</div>
+</div>
+<p>
+<a href="../c3_linear_algebra_core/readme.html">prev_button</a>
+<a href="../intro_info_26s.html">up_button</a>
+<a href="../c1_outline/readme.html">next_button</a>
+</p>
+
+
+<table border="2" cellspacing="0" cellpadding="6" rules="groups" frame="hsides">
+
+
+<colgroup>
+<col  class="org-left" />
+</colgroup>
+<tbody>
+<tr>
+<td class="org-left"><img src="./dummy_icon.png" alt="dummy_icon.png" /></td>
+</tr>
+</tbody>
+</table>
+<div id="outline-container-org743be29" class="outline-2">
+<h2 id="org743be29"><span class="section-number-2">1.</span> Turn 1 : 画像特徴量とToken表現の対応</h2>
+<div class="outline-text-2" id="text-1">
+</div>
+<div id="outline-container-org8e64907" class="outline-3">
+<h3 id="org8e64907"><span class="section-number-3">1.1.</span> user =&gt; Bob <span class="timestamp-wrapper"><span class="timestamp">&lt;2026-12-14 Mon 15:12&gt;</span></span></h3>
+<div class="outline-text-3" id="text-1-1">
+<p>
+そうか．まるで画像のAIみたいにあんまり個別の画素の繋がりとか気にせずに，Tokenに対して特徴量が出るんやな．2次元画像をベクトル化するみたいな感覚か．
+</p>
+</div>
+</div>
+<div id="outline-container-org62615de" class="outline-3">
+<h3 id="org62615de"><span class="section-number-3">1.2.</span> codex =&gt; Raphael <span class="timestamp-wrapper"><span class="timestamp">&lt;2026-12-14 Mon 15:12&gt;</span></span></h3>
+<div class="outline-text-3" id="text-1-2">
+<p>
+そうそう，かなり近い感覚です．ただし，「Token同士のつながりを気にしない」というより，​<b>つながりを固定せず，Attentionで毎回動的に計算する</b>​というのがポイントです．
+</p>
+
+<p>
+画像AIとの対応をざっくり書くと，
+</p>
+
+<ul class="org-ul">
+<li>画像：画素や画像パッチ → 特徴ベクトル</li>
+<li>言語：Token → 特徴ベクトル</li>
+<li>CNN：近接画素との固定的・局所的なつながりを重視</li>
+<li>Transformer：全Token間の関連度をAttentionで計算</li>
+</ul>
+
+<p>
+となります．
+</p>
+
+<p>
+「日本の首都はどこ？」なら，最初は各Tokenがそれぞれ768次元になります．
+</p>
+
+<p>
+\[ \text{「日本」}\to \boldsymbol{x}_1\in\mathbb{R}^{768} \]
+</p>
+
+<p>
+\[ \text{「の首都」}\to \boldsymbol{x}_2\in\mathbb{R}^{768} \]
+</p>
+
+<p>
+Transformer層を通るたびに，「日本」の特徴を取り込んだ「どこ」や，「首都」と関係づけられた「日本」のような，文脈を含む特徴ベクトルへ更新されます．
+</p>
+
+<p>
+なので，2次元画像を単に1本のベクトルへ平坦化するというよりは，​<b>画像をパッチに分割し，各パッチを特徴ベクトルにして処理するVision Transformer（ViT）</b>​に近いです．
+</p>
+
+<p>
+また，Tokenの順序が失われないように位置情報も加えます．
+</p>
+
+<p>
+\[ \text{入力表現} = \text{Token埋め込み} + \text{位置埋め込み} \]
+</p>
+
+<p>
+つまり，
+</p>
+
+<blockquote>
+<p>
+Tokenを特徴ベクトル化し，そのベクトル同士のつながりをAttentionで作り直しながら，層ごとに意味を深める
+</p>
+</blockquote>
+
+<p>
+というイメージですね．画像のパッチが，言語ではTokenになった感じです．
+</p>
+</div>
+</div>
+</div>
+<div id="outline-container-orgc075ffe" class="outline-2">
+<h2 id="orgc075ffe"><span class="section-number-2">2.</span> Turn 2 : LLMに集積したAI技術</h2>
+<div class="outline-text-2" id="text-2">
+</div>
+<div id="outline-container-orgee536ae" class="outline-3">
+<h3 id="orgee536ae"><span class="section-number-3">2.1.</span> user =&gt; Bob <span class="timestamp-wrapper"><span class="timestamp">&lt;2026-12-14 Mon 15:12&gt;</span></span></h3>
+<div class="outline-text-3" id="text-2-1">
+<p>
+AIの色々な技の集積がLLMに結実している．
+</p>
+</div>
+</div>
+<div id="outline-container-orgbf79320" class="outline-3">
+<h3 id="orgbf79320"><span class="section-number-3">2.2.</span> codex =&gt; Raphael <span class="timestamp-wrapper"><span class="timestamp">&lt;2026-12-14 Mon 15:12&gt;</span></span></h3>
+<div class="outline-text-3" id="text-2-2">
+<p>
+ほんまにその見方がぴったりです．LLMは単独の大発明というより，長年積み上げられた技術が，うまく一つのシステムに結合したものですね．
+</p>
+
+<ul class="org-ul">
+<li>単語やTokenの埋め込みによる分散表現</li>
+<li>ニューラルネットと誤差逆伝播</li>
+<li>Attentionによる情報の選択と結合</li>
+<li>残差接続による深層化</li>
+<li>Layer Normalizationによる学習の安定化</li>
+<li>自己教師あり学習による大量データの利用</li>
+<li>GPUと行列演算による大規模並列計算</li>
+<li>大量のデータ・パラメータ・計算量を結ぶスケーリング則</li>
+</ul>
+
+<p>
+RNNでは「過去の情報を順番に運ぶ」，CNNでは「局所的な特徴を抽出する」，埋め込みでは「対象を特徴ベクトルで表す」という考え方が育ってきました．Transformerはそれらの知見を踏まえ，Tokenをベクトルとして表し，必要な情報のつながりをAttentionで動的に作れるようにしました．
+</p>
+
+<p>
+そして，「次のTokenを当てる」という一見単純な課題を，大量の文章について繰り返すと，文法，意味，知識，推論らしき処理まで内部表現に現れる．そこがLLMの面白さですね．
+</p>
+
+<p>
+個々の技術は比較的素朴でも，組み合わせて巨大化すると，設計者が個別にプログラムしていない能力まで現れる．まさにAI研究の集積が結実したものだと思います．
+</p>
+</div>
+</div>
+</div>
+<div id="outline-container-org6ce7cd2" class="outline-2">
+<h2 id="org6ce7cd2"><span class="section-number-2">3.</span> Turn 3 : Transformerの中間層と誤差逆伝播</h2>
+<div class="outline-text-2" id="text-3">
+</div>
+<div id="outline-container-org0945286" class="outline-3">
+<h3 id="org0945286"><span class="section-number-3">3.1.</span> user =&gt; Bob <span class="timestamp-wrapper"><span class="timestamp">&lt;2026-12-14 Mon 15:12&gt;</span></span></h3>
+<div class="outline-text-3" id="text-3-1">
+<p>
+RNNやCNNは現実のLLMでparameter学習に使われているのですか？ ここで作った課題からは，中間層というのは見えないですが，Transformer層というのを聞くとそういう誤差逆伝播の調整も入っているように思えますが．
+</p>
+</div>
+</div>
+<div id="outline-container-org781d186" class="outline-3">
+<h3 id="org781d186"><span class="section-number-3">3.2.</span> codex =&gt; Raphael <span class="timestamp-wrapper"><span class="timestamp">&lt;2026-12-14 Mon 15:12&gt;</span></span></h3>
+<div class="outline-text-3" id="text-3-2">
+<p>
+標準的なGPT型LLMでは，RNNやCNNそのものは通常使われていません．ただし，誤差逆伝播によるパラメータ調整は使われています．
+</p>
+
+<p>
+重要なのは，次の区別です．
+</p>
+
+<ul class="org-ul">
+<li>RNN，CNN，Transformer：ニューラルネットワークの構造</li>
+<li>誤差逆伝播：その構造内のパラメータを学習する方法</li>
+</ul>
+
+<p>
+つまり，TransformerもRNNやCNNと同じく，誤差逆伝播で学習します．
+</p>
+</div>
+<div id="outline-container-transformer層が中間層に相当する" class="outline-4">
+<h4 id="transformer層が中間層に相当する">Transformer層が中間層に相当する</h4>
+<div class="outline-text-4" id="text-transformer層が中間層に相当する">
+<p>
+今回のGPT-2では，12個のTransformer層が中間層です．
+</p>
+
+<div class="org-src-container">
+<pre class="src src-text"><code>Token ID
+  &#8595;
+&#22475;&#12417;&#36796;&#12415;&#23652;
+  &#8595;
+Transformer&#23652;1
+  &#8595;
+Transformer&#23652;2
+  &#8595;
+   &#8230;
+  &#8595;
+Transformer&#23652;12
+  &#8595;
+&#20986;&#21147;&#23652;
+  &#8595;
+&#20840;&#35486;&#24409;32,000&#20491;&#12398;&#12473;&#12467;&#12450;
+</code></pre>
+</div>
+
+<p>
+各Transformer層には，主に以下が含まれます．
+</p>
+
+<div class="org-src-container">
+<pre class="src src-text"><code>Attention
+  &#9500;&#9472; Q&#12434;&#20316;&#12427;&#32218;&#24418;&#22793;&#25563;
+  &#9500;&#9472; K&#12434;&#20316;&#12427;&#32218;&#24418;&#22793;&#25563;
+  &#9500;&#9472; V&#12434;&#20316;&#12427;&#32218;&#24418;&#22793;&#25563;
+  &#9492;&#9472; Attention&#20986;&#21147;&#12398;&#32218;&#24418;&#22793;&#25563;
+
+MLP
+  &#9500;&#9472; &#32218;&#24418;&#22793;&#25563;
+  &#9500;&#9472; &#27963;&#24615;&#21270;&#38306;&#25968;
+  &#9492;&#9472; &#32218;&#24418;&#22793;&#25563;
+
+LayerNorm&#65292;&#27531;&#24046;&#25509;&#32154;
+</code></pre>
+</div>
+
+<p>
+ここに大量の学習パラメータがあります．例えば，
+</p>
+
+<p>
+\[ Q=XW_Q,\qquad K=XW_K,\qquad V=XW_V \]
+</p>
+
+<p>
+における \(Q,K,V\) は計算途中の値であり，学習パラメータではありません．学習によって調整されるのは，主に \(W_Q,W_K,W_V\) などの重みです．
+</p>
+</div>
+</div>
+<div id="outline-container-学習時には誤差が12層を逆に流れる" class="outline-4">
+<h4 id="学習時には誤差が12層を逆に流れる">学習時には誤差が12層を逆に流れる</h4>
+<div class="outline-text-4" id="text-学習時には誤差が12層を逆に流れる">
+<p>
+学習時には，正解の次Tokenとモデルの予測を比較して損失を計算します．
+</p>
+
+<div class="org-src-container">
+<pre class="src src-text"><code>&#20837;&#21147;&#65306;&#12300;&#26085;&#26412;&#12398;&#39318;&#37117;&#12399;&#12301;
+&#27491;&#35299;&#65306;&#12300;&#26481;&#20140;&#12301;
+&#20104;&#28204;&#65306;&#12300;&#22823;&#38442;&#12301;&#12300;&#26481;&#20140;&#12301;&#8230;&#8230;
+          &#8595;
+&#20104;&#28204;&#35492;&#24046;&#12434;&#35336;&#31639;
+          &#8595;
+&#20986;&#21147;&#23652; &#8592; &#23652;12 &#8592; &#23652;11 &#8592; &#8230; &#8592; &#23652;1 &#8592; &#22475;&#12417;&#36796;&#12415;&#23652;
+                 &#35492;&#24046;&#36870;&#20253;&#25773;
+</code></pre>
+</div>
+
+<p>
+誤差逆伝播によって，各層のAttentionやMLPの重みが少しずつ更新されます．したがって，「日本」「首都」「東京」の関係を捉えやすい \(Q,K,V\) が生成されるように，その生成元の重みが学習されます．
+</p>
+</div>
+</div>
+<div id="outline-container-今回の課題では学習していない" class="outline-4">
+<h4 id="今回の課題では学習していない">今回の課題では学習していない</h4>
+<div class="outline-text-4" id="text-今回の課題では学習していない">
+<p>
+ノートブックでは，
+</p>
+
+<div class="org-src-container">
+<pre class="src src-python"><code><span style="color: #005e8b;">model</span> <span style="color: #000000;">=</span> AutoModelForCausalLM.from_pretrained(...).<span style="color: #8f0075;">eval</span>()
+</code></pre>
+</div>
+
+<p>
+として，すでに学習済みの重みを読み込んでいます．さらに，
+</p>
+
+<div class="org-src-container">
+<pre class="src src-python"><code><span style="color: #531ab6;">with</span> torch.inference_mode():
+</code></pre>
+</div>
+
+<p>
+としているため，誤差逆伝播もパラメータ更新も行っていません．学習済みモデルの順方向計算を観察しているだけです．
+</p>
+
+<p>
+つまり今回の課題は，
+</p>
+
+<blockquote>
+<p>
+学習によって完成した12層のネットワークに文章を通し，第1層の第1ヘッド内部で \(Q,K,V,S,A,H\) がどう計算されるかを見る
+</p>
+</blockquote>
+
+<p>
+というものです．
+</p>
+
+<p>
+RNNやCNNはLLMの技術的な先祖・関連技術ですが，このGPT-2の中間層の実体はTransformer層です．そして，そのTransformer層のパラメータも誤差逆伝播によって学習されています．
+</p>
+</div>
+</div>
+</div>
+</div>
+<div id="outline-container-org8e46df8" class="outline-2">
+<h2 id="org8e46df8"><span class="section-number-2">4.</span> Turn 4 : MLPの名称と役割</h2>
+<div class="outline-text-2" id="text-4">
+</div>
+<div id="outline-container-org5b50bf7" class="outline-3">
+<h3 id="org5b50bf7"><span class="section-number-3">4.1.</span> user =&gt; Bob <span class="timestamp-wrapper"><span class="timestamp">&lt;2026-12-14 Mon 15:12&gt;</span></span></h3>
+<div class="outline-text-3" id="text-4-1">
+<p>
+MLPは何の略？
+</p>
+</div>
+</div>
+<div id="outline-container-orgb6713e4" class="outline-3">
+<h3 id="orgb6713e4"><span class="section-number-3">4.2.</span> codex =&gt; Raphael <span class="timestamp-wrapper"><span class="timestamp">&lt;2026-12-14 Mon 15:12&gt;</span></span></h3>
+<div class="outline-text-3" id="text-4-2">
+<p>
+MLPは ​<b>Multi-Layer Perceptron（多層パーセプトロン）</b>​ の略です．簡単に言えば，複数の全結合層を組み合わせたニューラルネットワークです．
+</p>
+
+<p>
+Transformer層では，各Tokenのベクトルを個別に変換する役割を持ちます．概念的には，
+</p>
+
+<p>
+\[ \boldsymbol{x} \rightarrow W_1\boldsymbol{x}+\boldsymbol{b}_1 \rightarrow \text{活性化関数} \rightarrow W_2\boldsymbol{x}+\boldsymbol{b}_2 \]
+</p>
+
+<p>
+という処理です．GPT-2では，768次元の入力を一度大きな次元へ広げてから，768次元へ戻します．
+</p>
+
+<p>
+\[ 768\rightarrow3072\rightarrow768 \]
+</p>
+
+<p>
+Attentionとの役割の違いは，
+</p>
+
+<ul class="org-ul">
+<li>Attention：Token間で情報をやり取りする</li>
+<li>MLP：各Tokenの特徴を個別に加工する</li>
+</ul>
+
+<p>
+と考えると分かりやすいです．
+</p>
+
+<div class="org-src-container">
+<pre class="src src-text"><code>Attention
+&#12300;&#26085;&#26412;&#12301;&#12300;&#39318;&#37117;&#12301;&#12300;&#26481;&#20140;&#12301;&#12398;&#38306;&#20418;&#12434;&#38598;&#12417;&#12427;
+              &#8595;
+MLP
+&#38598;&#12417;&#12383;&#24773;&#22577;&#12434;&#21508;Token&#12398;&#20869;&#37096;&#12391;&#22793;&#25563;&#12539;&#25972;&#29702;&#12377;&#12427;
+</code></pre>
+</div>
+
+<p>
+MLPの重み \(W_1,W_2\) も，Attentionの重みと同様に誤差逆伝播で学習されます．なお，「多層」と呼びますが，Transformer層内のMLPは一般に2つの線形変換を中心とした比較的小さなネットワークです．
+</p>
+</div>
+</div>
+</div>
+<div id="outline-container-org9898b7b" class="outline-2">
+<h2 id="org9898b7b"><span class="section-number-2">5.</span> Turn 5 : semi-latticeとして育つ理解</h2>
+<div class="outline-text-2" id="text-5">
+</div>
+<div id="outline-container-orgb479acd" class="outline-3">
+<h3 id="orgb479acd"><span class="section-number-3">5.1.</span> user =&gt; Bob <span class="timestamp-wrapper"><span class="timestamp">&lt;2026-12-14 Mon 15:12&gt;</span></span></h3>
+<div class="outline-text-3" id="text-5-1">
+<p>
+一つのところ（Attention）の操作内容がわかっても全てを理解した訳ではないのですね．でも，一つのところから周りを想像していくのは，まさにsemi-lattice構造を作っていくようですね．全体像がいつかわかる時が来るのだろうか？　それまでに，さらにAgentic codingの基盤技術は大爆発していくんだろうか．RAGですらこの半年で大量の亜流が出てますものね．
+</p>
+</div>
+</div>
+<div id="outline-container-org595cd21" class="outline-3">
+<h3 id="org595cd21"><span class="section-number-3">5.2.</span> codex =&gt; Raphael <span class="timestamp-wrapper"><span class="timestamp">&lt;2026-12-14 Mon 15:12&gt;</span></span></h3>
+<div class="outline-text-3" id="text-5-2">
+<p>
+そうですね．Attentionが分かっても，Transformer層にはMLP，残差接続，LayerNormがあり，その外側にはToken化，埋め込み，学習，推論，デコード，RAG，ツール利用があります．一箇所を理解すると，むしろ「まだ見えていない周辺」が見えてくる．これは理解が不足しているというより，理解が成長している状態だと思います．
+</p>
+
+<p>
+semi-latticeという捉え方はかなり的確です．知識は単純な木構造ではなく，例えば「ベクトル」という概念が，
+</p>
+
+<ul class="org-ul">
+<li>Token埋め込み</li>
+<li>画像特徴量</li>
+<li>Attention</li>
+<li>検索用embedding</li>
+<li>RAG</li>
+<li>類似度計算</li>
+</ul>
+
+<p>
+に重なって現れます．一つの概念が複数の領域を横断し，新しい知識を得るたびに既存の結び付きも変わる．まさに重なりを持ったネットワークですね．
+</p>
+
+<p>
+「いつか全体像が分かるか」については，完成した地図を手に入れるというより，​<b>新しい技術が出ても置き場所を判断できる骨格ができる</b>​，という形で訪れると思います．
+</p>
+
+<p>
+例えばRAGの亜流も，名前を全部覚えるより，
+</p>
+
+<div class="org-src-container">
+<pre class="src src-text"><code>&#20309;&#12434;&#20445;&#23384;&#12377;&#12427;&#12363;
+  &#8595;
+&#12393;&#12358;&#20998;&#21106;&#12539;&#32034;&#24341;&#21270;&#12377;&#12427;&#12363;
+  &#8595;
+&#36074;&#21839;&#12434;&#12393;&#12358;&#26908;&#32034;&#35486;&#12408;&#22793;&#25563;&#12377;&#12427;&#12363;
+  &#8595;
+&#20309;&#12434;&#26908;&#32034;&#12377;&#12427;&#12363;
+  &#8595;
+&#12393;&#12358;&#20877;&#38918;&#20301;&#20184;&#12369;&#12377;&#12427;&#12363;
+  &#8595;
+&#12393;&#12398;&#24773;&#22577;&#12434;&#12514;&#12487;&#12523;&#12408;&#28193;&#12377;&#12363;
+  &#8595;
+&#22238;&#31572;&#12434;&#12393;&#12358;&#26908;&#35388;&#12377;&#12427;&#12363;
+</code></pre>
+</div>
+
+<p>
+という骨格に配置すれば整理できます．多くの「新方式」は，このどこかを改善したものです．
+</p>
+
+<p>
+Agentic codingも同様に，
+</p>
+
+<div class="org-src-container">
+<pre class="src src-text"><code>&#12514;&#12487;&#12523;
+&#65291;&#12467;&#12531;&#12486;&#12461;&#12473;&#12488;&#31649;&#29702;
+&#65291;&#26908;&#32034;
+&#65291;&#12484;&#12540;&#12523;&#25805;&#20316;
+&#65291;&#35336;&#30011;&#12392;&#29366;&#24907;&#31649;&#29702;
+&#65291;&#23455;&#34892;&#29872;&#22659;
+&#65291;&#12486;&#12473;&#12488;&#12392;&#26908;&#35388;
+&#65291;&#20154;&#38291;&#12395;&#12424;&#12427;&#25215;&#35469;
+</code></pre>
+</div>
+
+<p>
+という構成要素の組合せとして見られます．今後，製品名や手法名は爆発的に増えても，背後にある基本要素は比較的ゆっくり変化するはずです．
+</p>
+
+<p>
+だから，今やっているようにAttentionの具体的な64次元から入り，「これは層のどこか」「学習時にはどう変わる」「RAGではベクトルがどう使われる」と周囲へ接続していく学び方は，変化の速い分野にかなり強いと思います．
+</p>
+
+<p>
+全体像とは，すべてを知ることではなく，​<b>知らない新技術を見たときに，どこへ接続すればよいか分かること</b>​なのかもしれません．
+</p>
+</div>
+</div>
+</div>
+<div id="outline-container-orgcda8713" class="outline-2">
+<h2 id="orgcda8713"><span class="section-number-2">6.</span> Turn 6 : 残りの会話のOrg形式での保存</h2>
+<div class="outline-text-2" id="text-6">
+</div>
+<div id="outline-container-org625a9f3" class="outline-3">
+<h3 id="org625a9f3"><span class="section-number-3">6.1.</span> user =&gt; Bob <span class="timestamp-wrapper"><span class="timestamp">&lt;2026-12-14 Mon 15:12&gt;</span></span></h3>
+<div class="outline-text-3" id="text-6-1">
+<p>
+うん．Agentをcodeで書くというのも可能なようですから，次はそのあたりを攻めてみたいですね．あ，そのまえにこの残りのchatをreadme_mlp.orgとして同じdirに保存してください．ここは離れます．
+</p>
+</div>
+</div>
+<div id="outline-container-org101bee7" class="outline-3">
+<h3 id="org101bee7"><span class="section-number-3">6.2.</span> codex =&gt; Raphael <span class="timestamp-wrapper"><span class="timestamp">&lt;2026-12-14 Mon 15:12&gt;</span></span></h3>
+<div class="outline-text-3" id="text-6-2">
+<p>
+前回の保存以降の会話全6ターンを <code>dc_attention/readme_mlp.org</code> に保存しました．
+</p>
+</div>
+</div>
+</div>
+</div>
+<div id="postamble" class="status">
+<p class="author">Author: Shigeto R. Nishitani</p>
+<p class="date">Created: 2026-12-14 Mon 15:16</p>
+<p class="validation"><a href="https://validator.w3.org/check?uri=referer">Validate</a></p>
+</div>
+</body>
+</html>

@@ -27,9 +27,10 @@ LLMで使われているAttentionメカニズムの理解には欠かせませ�
 そのもう一つ前段階のロジット関数を使った
 ロジスティック回帰の理解に役立つのが今日の課題です．
 
-| 今週参考資料 | [[https://kwanseio365-my.sharepoint.com/:b:/g/personal/cru32369_kwansei_ac_jp/cQoodKcE-3ZJQrARcEu409AGEgUDHmKJVGkKXjnVGivafE1UKg][c3_相関_回帰.pdf]]             |        |
-| 今週提出課題 | [[file:q3_regression.ipynb]]     | [[https://github.com/daddygongon/symbolic_math_public/blob/main/db_regression/q3_regression.ipynb][github]] |
-| 来週提出宿題 | [[file:../dc_attention/q11_llm_attention_demo.ipynb][q11_llm_attention_demo.ipynb]] | [[https://github.com/daddygongon/symbolic_math_public/blob/main/dc_attention/q11_llm_attention_demo.ipynb][github]] |
+| 今週参考資料     | [[https://kwanseio365-my.sharepoint.com/:b:/g/personal/cru32369_kwansei_ac_jp/cQqQWZ3myGRgSrCpuZW_K5iKEgUD1bsX_HHb1ke6SU8oH24f7Q][c3_相関_回帰.pdf]]             |        |
+| 今週提出課題     | [[file:q3_regression.ipynb]]     | [[https://github.com/daddygongon/symbolic_math_public/blob/main/db_regression/q3_regression.ipynb][github]] |
+| 今週提出課題答案 | [[file:q3_regression_ans.ipynb]] | [[https://github.com/daddygongon/symbolic_math_public/blob/main/db_regression/q3_regression_ans.ipynb][github]] |
+| 来週提出宿題     | [[file:../dc_attention/q11_llm_attention_demo.ipynb][q11_llm_attention_demo.ipynb]] | [[https://github.com/daddygongon/symbolic_math_public/blob/main/dc_attention/q11_llm_attention_demo.ipynb][github]] |
 
 来週のAttention機構の学習に向けて
 「小さいLLMを動かしてみる」が今週の宿題です．
