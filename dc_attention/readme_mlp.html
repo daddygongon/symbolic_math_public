@@ -3,7 +3,7 @@
 "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
 <html xmlns="http://www.w3.org/1999/xhtml" lang="jp" xml:lang="jp">
 <head>
-<!-- 2026-12-14 Mon 15:16 -->
+<!-- 2026-12-15 Tue 16:09 -->
 <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Multi-layer perceptron</title>
@@ -60,22 +60,22 @@
 <h2>Table of Contents</h2>
 <div id="text-table-of-contents" role="doc-toc">
 <ul>
-<li><a href="#org743be29">1. Turn 1 : 画像特徴量とToken表現の対応</a>
+<li><a href="#orgc1b0e4e">1. Turn 1 : 画像特徴量とToken表現の対応</a>
 <ul>
-<li><a href="#org8e64907">1.1. user =&gt; Bob <span class="timestamp-wrapper"><span class="timestamp">&lt;2026-12-14 Mon 15:12&gt;</span></span></a></li>
-<li><a href="#org62615de">1.2. codex =&gt; Raphael <span class="timestamp-wrapper"><span class="timestamp">&lt;2026-12-14 Mon 15:12&gt;</span></span></a></li>
+<li><a href="#org6916c47">1.1. user =&gt; Bob <span class="timestamp-wrapper"><span class="timestamp">&lt;2026-12-14 Mon 15:12&gt;</span></span></a></li>
+<li><a href="#orgc6305d6">1.2. codex =&gt; Raphael <span class="timestamp-wrapper"><span class="timestamp">&lt;2026-12-14 Mon 15:12&gt;</span></span></a></li>
 </ul>
 </li>
-<li><a href="#orgc075ffe">2. Turn 2 : LLMに集積したAI技術</a>
+<li><a href="#orgbd80324">2. Turn 2 : LLMに集積したAI技術</a>
 <ul>
-<li><a href="#orgee536ae">2.1. user =&gt; Bob <span class="timestamp-wrapper"><span class="timestamp">&lt;2026-12-14 Mon 15:12&gt;</span></span></a></li>
-<li><a href="#orgbf79320">2.2. codex =&gt; Raphael <span class="timestamp-wrapper"><span class="timestamp">&lt;2026-12-14 Mon 15:12&gt;</span></span></a></li>
+<li><a href="#orgd2e92b6">2.1. user =&gt; Bob <span class="timestamp-wrapper"><span class="timestamp">&lt;2026-12-14 Mon 15:12&gt;</span></span></a></li>
+<li><a href="#org6a7ed42">2.2. codex =&gt; Raphael <span class="timestamp-wrapper"><span class="timestamp">&lt;2026-12-14 Mon 15:12&gt;</span></span></a></li>
 </ul>
 </li>
-<li><a href="#org6ce7cd2">3. Turn 3 : Transformerの中間層と誤差逆伝播</a>
+<li><a href="#orgdd90836">3. Turn 3 : Transformerの中間層と誤差逆伝播</a>
 <ul>
-<li><a href="#org0945286">3.1. user =&gt; Bob <span class="timestamp-wrapper"><span class="timestamp">&lt;2026-12-14 Mon 15:12&gt;</span></span></a></li>
-<li><a href="#org781d186">3.2. codex =&gt; Raphael <span class="timestamp-wrapper"><span class="timestamp">&lt;2026-12-14 Mon 15:12&gt;</span></span></a>
+<li><a href="#org30325a9">3.1. user =&gt; Bob <span class="timestamp-wrapper"><span class="timestamp">&lt;2026-12-14 Mon 15:12&gt;</span></span></a></li>
+<li><a href="#orgb22f3a5">3.2. codex =&gt; Raphael <span class="timestamp-wrapper"><span class="timestamp">&lt;2026-12-14 Mon 15:12&gt;</span></span></a>
 <ul>
 <li><a href="#transformer層が中間層に相当する">Transformer層が中間層に相当する</a></li>
 <li><a href="#学習時には誤差が12層を逆に流れる">学習時には誤差が12層を逆に流れる</a></li>
@@ -84,22 +84,34 @@
 </li>
 </ul>
 </li>
-<li><a href="#org8e46df8">4. Turn 4 : MLPの名称と役割</a>
+<li><a href="#org361c533">4. Turn 4 : MLPの名称と役割</a>
 <ul>
-<li><a href="#org5b50bf7">4.1. user =&gt; Bob <span class="timestamp-wrapper"><span class="timestamp">&lt;2026-12-14 Mon 15:12&gt;</span></span></a></li>
-<li><a href="#orgb6713e4">4.2. codex =&gt; Raphael <span class="timestamp-wrapper"><span class="timestamp">&lt;2026-12-14 Mon 15:12&gt;</span></span></a></li>
+<li><a href="#orgd3c4071">4.1. user =&gt; Bob <span class="timestamp-wrapper"><span class="timestamp">&lt;2026-12-14 Mon 15:12&gt;</span></span></a></li>
+<li><a href="#orgbe1eb12">4.2. codex =&gt; Raphael <span class="timestamp-wrapper"><span class="timestamp">&lt;2026-12-14 Mon 15:12&gt;</span></span></a></li>
 </ul>
 </li>
-<li><a href="#org9898b7b">5. Turn 5 : semi-latticeとして育つ理解</a>
+<li><a href="#orgba2602f">5. Turn 5 : semi-latticeとして育つ理解</a>
 <ul>
-<li><a href="#orgb479acd">5.1. user =&gt; Bob <span class="timestamp-wrapper"><span class="timestamp">&lt;2026-12-14 Mon 15:12&gt;</span></span></a></li>
-<li><a href="#org595cd21">5.2. codex =&gt; Raphael <span class="timestamp-wrapper"><span class="timestamp">&lt;2026-12-14 Mon 15:12&gt;</span></span></a></li>
+<li><a href="#orgff7b949">5.1. user =&gt; Bob <span class="timestamp-wrapper"><span class="timestamp">&lt;2026-12-14 Mon 15:12&gt;</span></span></a></li>
+<li><a href="#orgd6b2b7a">5.2. codex =&gt; Raphael <span class="timestamp-wrapper"><span class="timestamp">&lt;2026-12-14 Mon 15:12&gt;</span></span></a></li>
 </ul>
 </li>
-<li><a href="#orgcda8713">6. Turn 6 : 残りの会話のOrg形式での保存</a>
+<li><a href="#org069a6cd">6. Turn 6 : PyTorch?</a>
 <ul>
-<li><a href="#org625a9f3">6.1. user =&gt; Bob <span class="timestamp-wrapper"><span class="timestamp">&lt;2026-12-14 Mon 15:12&gt;</span></span></a></li>
-<li><a href="#org101bee7">6.2. codex =&gt; Raphael <span class="timestamp-wrapper"><span class="timestamp">&lt;2026-12-14 Mon 15:12&gt;</span></span></a></li>
+<li><a href="#org9ff79d4">6.1. user =&gt; Bob <span class="timestamp-wrapper"><span class="timestamp">&lt;2026-12-15 Tue 10:05&gt;</span></span></a></li>
+<li><a href="#orgfa016cc">6.2. codex =&gt; Raphael <span class="timestamp-wrapper"><span class="timestamp">&lt;2026-12-15 Tue 10:05&gt;</span></span></a></li>
+</ul>
+</li>
+<li><a href="#org55c8168">7. Turn 7 : 汎用libの深化</a>
+<ul>
+<li><a href="#orgc1ecddb">7.1. user =&gt; Bob <span class="timestamp-wrapper"><span class="timestamp">&lt;2026-12-15 Tue 10:05&gt;</span></span></a></li>
+<li><a href="#org0e8f375">7.2. codex =&gt; Raphael <span class="timestamp-wrapper"><span class="timestamp">&lt;2026-12-15 Tue 10:05&gt;</span></span></a></li>
+</ul>
+</li>
+<li><a href="#org7901d1f">8. Turn 8 : MPS(Metal Performance Shaders)とか</a>
+<ul>
+<li><a href="#orgfc14bd5">8.1. user =&gt; Bob <span class="timestamp-wrapper"><span class="timestamp">&lt;2026-12-15 Tue 10:05&gt;</span></span></a></li>
+<li><a href="#org70ee1fa">8.2. codex =&gt; Raphael <span class="timestamp-wrapper"><span class="timestamp">&lt;2026-12-15 Tue 10:05&gt;</span></span></a></li>
 </ul>
 </li>
 </ul>
@@ -124,20 +136,20 @@
 </tr>
 </tbody>
 </table>
-<div id="outline-container-org743be29" class="outline-2">
-<h2 id="org743be29"><span class="section-number-2">1.</span> Turn 1 : 画像特徴量とToken表現の対応</h2>
+<div id="outline-container-orgc1b0e4e" class="outline-2">
+<h2 id="orgc1b0e4e"><span class="section-number-2">1.</span> Turn 1 : 画像特徴量とToken表現の対応</h2>
 <div class="outline-text-2" id="text-1">
 </div>
-<div id="outline-container-org8e64907" class="outline-3">
-<h3 id="org8e64907"><span class="section-number-3">1.1.</span> user =&gt; Bob <span class="timestamp-wrapper"><span class="timestamp">&lt;2026-12-14 Mon 15:12&gt;</span></span></h3>
+<div id="outline-container-org6916c47" class="outline-3">
+<h3 id="org6916c47"><span class="section-number-3">1.1.</span> user =&gt; Bob <span class="timestamp-wrapper"><span class="timestamp">&lt;2026-12-14 Mon 15:12&gt;</span></span></h3>
 <div class="outline-text-3" id="text-1-1">
 <p>
 そうか．まるで画像のAIみたいにあんまり個別の画素の繋がりとか気にせずに，Tokenに対して特徴量が出るんやな．2次元画像をベクトル化するみたいな感覚か．
 </p>
 </div>
 </div>
-<div id="outline-container-org62615de" class="outline-3">
-<h3 id="org62615de"><span class="section-number-3">1.2.</span> codex =&gt; Raphael <span class="timestamp-wrapper"><span class="timestamp">&lt;2026-12-14 Mon 15:12&gt;</span></span></h3>
+<div id="outline-container-orgc6305d6" class="outline-3">
+<h3 id="orgc6305d6"><span class="section-number-3">1.2.</span> codex =&gt; Raphael <span class="timestamp-wrapper"><span class="timestamp">&lt;2026-12-14 Mon 15:12&gt;</span></span></h3>
 <div class="outline-text-3" id="text-1-2">
 <p>
 そうそう，かなり近い感覚です．ただし，「Token同士のつながりを気にしない」というより，​<b>つながりを固定せず，Attentionで毎回動的に計算する</b>​というのがポイントです．
@@ -202,20 +214,20 @@ Tokenを特徴ベクトル化し，そのベクトル同士のつながりをAtt
 </div>
 </div>
 </div>
-<div id="outline-container-orgc075ffe" class="outline-2">
-<h2 id="orgc075ffe"><span class="section-number-2">2.</span> Turn 2 : LLMに集積したAI技術</h2>
+<div id="outline-container-orgbd80324" class="outline-2">
+<h2 id="orgbd80324"><span class="section-number-2">2.</span> Turn 2 : LLMに集積したAI技術</h2>
 <div class="outline-text-2" id="text-2">
 </div>
-<div id="outline-container-orgee536ae" class="outline-3">
-<h3 id="orgee536ae"><span class="section-number-3">2.1.</span> user =&gt; Bob <span class="timestamp-wrapper"><span class="timestamp">&lt;2026-12-14 Mon 15:12&gt;</span></span></h3>
+<div id="outline-container-orgd2e92b6" class="outline-3">
+<h3 id="orgd2e92b6"><span class="section-number-3">2.1.</span> user =&gt; Bob <span class="timestamp-wrapper"><span class="timestamp">&lt;2026-12-14 Mon 15:12&gt;</span></span></h3>
 <div class="outline-text-3" id="text-2-1">
 <p>
 AIの色々な技の集積がLLMに結実している．
 </p>
 </div>
 </div>
-<div id="outline-container-orgbf79320" class="outline-3">
-<h3 id="orgbf79320"><span class="section-number-3">2.2.</span> codex =&gt; Raphael <span class="timestamp-wrapper"><span class="timestamp">&lt;2026-12-14 Mon 15:12&gt;</span></span></h3>
+<div id="outline-container-org6a7ed42" class="outline-3">
+<h3 id="org6a7ed42"><span class="section-number-3">2.2.</span> codex =&gt; Raphael <span class="timestamp-wrapper"><span class="timestamp">&lt;2026-12-14 Mon 15:12&gt;</span></span></h3>
 <div class="outline-text-3" id="text-2-2">
 <p>
 ほんまにその見方がぴったりです．LLMは単独の大発明というより，長年積み上げられた技術が，うまく一つのシステムに結合したものですね．
@@ -246,20 +258,20 @@ RNNでは「過去の情報を順番に運ぶ」，CNNでは「局所的な特�
 </div>
 </div>
 </div>
-<div id="outline-container-org6ce7cd2" class="outline-2">
-<h2 id="org6ce7cd2"><span class="section-number-2">3.</span> Turn 3 : Transformerの中間層と誤差逆伝播</h2>
+<div id="outline-container-orgdd90836" class="outline-2">
+<h2 id="orgdd90836"><span class="section-number-2">3.</span> Turn 3 : Transformerの中間層と誤差逆伝播</h2>
 <div class="outline-text-2" id="text-3">
 </div>
-<div id="outline-container-org0945286" class="outline-3">
-<h3 id="org0945286"><span class="section-number-3">3.1.</span> user =&gt; Bob <span class="timestamp-wrapper"><span class="timestamp">&lt;2026-12-14 Mon 15:12&gt;</span></span></h3>
+<div id="outline-container-org30325a9" class="outline-3">
+<h3 id="org30325a9"><span class="section-number-3">3.1.</span> user =&gt; Bob <span class="timestamp-wrapper"><span class="timestamp">&lt;2026-12-14 Mon 15:12&gt;</span></span></h3>
 <div class="outline-text-3" id="text-3-1">
 <p>
 RNNやCNNは現実のLLMでparameter学習に使われているのですか？ ここで作った課題からは，中間層というのは見えないですが，Transformer層というのを聞くとそういう誤差逆伝播の調整も入っているように思えますが．
 </p>
 </div>
 </div>
-<div id="outline-container-org781d186" class="outline-3">
-<h3 id="org781d186"><span class="section-number-3">3.2.</span> codex =&gt; Raphael <span class="timestamp-wrapper"><span class="timestamp">&lt;2026-12-14 Mon 15:12&gt;</span></span></h3>
+<div id="outline-container-orgb22f3a5" class="outline-3">
+<h3 id="orgb22f3a5"><span class="section-number-3">3.2.</span> codex =&gt; Raphael <span class="timestamp-wrapper"><span class="timestamp">&lt;2026-12-14 Mon 15:12&gt;</span></span></h3>
 <div class="outline-text-3" id="text-3-2">
 <p>
 標準的なGPT型LLMでは，RNNやCNNそのものは通常使われていません．ただし，誤差逆伝播によるパラメータ調整は使われています．
@@ -407,20 +419,20 @@ RNNやCNNはLLMの技術的な先祖・関連技術ですが，このGPT-2の中
 </div>
 </div>
 </div>
-<div id="outline-container-org8e46df8" class="outline-2">
-<h2 id="org8e46df8"><span class="section-number-2">4.</span> Turn 4 : MLPの名称と役割</h2>
+<div id="outline-container-org361c533" class="outline-2">
+<h2 id="org361c533"><span class="section-number-2">4.</span> Turn 4 : MLPの名称と役割</h2>
 <div class="outline-text-2" id="text-4">
 </div>
-<div id="outline-container-org5b50bf7" class="outline-3">
-<h3 id="org5b50bf7"><span class="section-number-3">4.1.</span> user =&gt; Bob <span class="timestamp-wrapper"><span class="timestamp">&lt;2026-12-14 Mon 15:12&gt;</span></span></h3>
+<div id="outline-container-orgd3c4071" class="outline-3">
+<h3 id="orgd3c4071"><span class="section-number-3">4.1.</span> user =&gt; Bob <span class="timestamp-wrapper"><span class="timestamp">&lt;2026-12-14 Mon 15:12&gt;</span></span></h3>
 <div class="outline-text-3" id="text-4-1">
 <p>
 MLPは何の略？
 </p>
 </div>
 </div>
-<div id="outline-container-orgb6713e4" class="outline-3">
-<h3 id="orgb6713e4"><span class="section-number-3">4.2.</span> codex =&gt; Raphael <span class="timestamp-wrapper"><span class="timestamp">&lt;2026-12-14 Mon 15:12&gt;</span></span></h3>
+<div id="outline-container-orgbe1eb12" class="outline-3">
+<h3 id="orgbe1eb12"><span class="section-number-3">4.2.</span> codex =&gt; Raphael <span class="timestamp-wrapper"><span class="timestamp">&lt;2026-12-14 Mon 15:12&gt;</span></span></h3>
 <div class="outline-text-3" id="text-4-2">
 <p>
 MLPは ​<b>Multi-Layer Perceptron（多層パーセプトロン）</b>​ の略です．簡単に言えば，複数の全結合層を組み合わせたニューラルネットワークです．
@@ -470,20 +482,20 @@ MLPの重み \(W_1,W_2\) も，Attentionの重みと同様に誤差逆伝播で�
 </div>
 </div>
 </div>
-<div id="outline-container-org9898b7b" class="outline-2">
-<h2 id="org9898b7b"><span class="section-number-2">5.</span> Turn 5 : semi-latticeとして育つ理解</h2>
+<div id="outline-container-orgba2602f" class="outline-2">
+<h2 id="orgba2602f"><span class="section-number-2">5.</span> Turn 5 : semi-latticeとして育つ理解</h2>
 <div class="outline-text-2" id="text-5">
 </div>
-<div id="outline-container-orgb479acd" class="outline-3">
-<h3 id="orgb479acd"><span class="section-number-3">5.1.</span> user =&gt; Bob <span class="timestamp-wrapper"><span class="timestamp">&lt;2026-12-14 Mon 15:12&gt;</span></span></h3>
+<div id="outline-container-orgff7b949" class="outline-3">
+<h3 id="orgff7b949"><span class="section-number-3">5.1.</span> user =&gt; Bob <span class="timestamp-wrapper"><span class="timestamp">&lt;2026-12-14 Mon 15:12&gt;</span></span></h3>
 <div class="outline-text-3" id="text-5-1">
 <p>
 一つのところ（Attention）の操作内容がわかっても全てを理解した訳ではないのですね．でも，一つのところから周りを想像していくのは，まさにsemi-lattice構造を作っていくようですね．全体像がいつかわかる時が来るのだろうか？　それまでに，さらにAgentic codingの基盤技術は大爆発していくんだろうか．RAGですらこの半年で大量の亜流が出てますものね．
 </p>
 </div>
 </div>
-<div id="outline-container-org595cd21" class="outline-3">
-<h3 id="org595cd21"><span class="section-number-3">5.2.</span> codex =&gt; Raphael <span class="timestamp-wrapper"><span class="timestamp">&lt;2026-12-14 Mon 15:12&gt;</span></span></h3>
+<div id="outline-container-orgd6b2b7a" class="outline-3">
+<h3 id="orgd6b2b7a"><span class="section-number-3">5.2.</span> codex =&gt; Raphael <span class="timestamp-wrapper"><span class="timestamp">&lt;2026-12-14 Mon 15:12&gt;</span></span></h3>
 <div class="outline-text-3" id="text-5-2">
 <p>
 そうですね．Attentionが分かっても，Transformer層にはMLP，残差接続，LayerNormがあり，その外側にはToken化，埋め込み，学習，推論，デコード，RAG，ツール利用があります．一箇所を理解すると，むしろ「まだ見えていない周辺」が見えてくる．これは理解が不足しているというより，理解が成長している状態だと思います．
@@ -565,23 +577,252 @@ Agentic codingも同様に，
 </div>
 </div>
 </div>
-<div id="outline-container-orgcda8713" class="outline-2">
-<h2 id="orgcda8713"><span class="section-number-2">6.</span> Turn 6 : 残りの会話のOrg形式での保存</h2>
+<div id="outline-container-org069a6cd" class="outline-2">
+<h2 id="org069a6cd"><span class="section-number-2">6.</span> Turn 6 : PyTorch?</h2>
 <div class="outline-text-2" id="text-6">
 </div>
-<div id="outline-container-org625a9f3" class="outline-3">
-<h3 id="org625a9f3"><span class="section-number-3">6.1.</span> user =&gt; Bob <span class="timestamp-wrapper"><span class="timestamp">&lt;2026-12-14 Mon 15:12&gt;</span></span></h3>
+<div id="outline-container-org9ff79d4" class="outline-3">
+<h3 id="org9ff79d4"><span class="section-number-3">6.1.</span> user =&gt; Bob <span class="timestamp-wrapper"><span class="timestamp">&lt;2026-12-15 Tue 10:05&gt;</span></span></h3>
 <div class="outline-text-3" id="text-6-1">
 <p>
-うん．Agentをcodeで書くというのも可能なようですから，次はそのあたりを攻めてみたいですね．あ，そのまえにこの残りのchatをreadme_mlp.orgとして同じdirに保存してください．ここは離れます．
+GPT2モデルも基本はPyTorchで作ったんだろうか？
 </p>
 </div>
 </div>
-<div id="outline-container-org101bee7" class="outline-3">
-<h3 id="org101bee7"><span class="section-number-3">6.2.</span> codex =&gt; Raphael <span class="timestamp-wrapper"><span class="timestamp">&lt;2026-12-14 Mon 15:12&gt;</span></span></h3>
+<div id="outline-container-orgfa016cc" class="outline-3">
+<h3 id="orgfa016cc"><span class="section-number-3">6.2.</span> codex =&gt; Raphael <span class="timestamp-wrapper"><span class="timestamp">&lt;2026-12-15 Tue 10:05&gt;</span></span></h3>
 <div class="outline-text-3" id="text-6-2">
 <p>
-前回の保存以降の会話全6ターンを <code>dc_attention/readme_mlp.org</code> に保存しました．
+今回の課題で動かしているGPT-2は，PyTorch版です．ただし，元祖OpenAI GPT-2はTensorFlowで実装されていました．
+</p>
+
+<p>
+OpenAIの原版コードには，
+</p>
+
+<div class="org-src-container">
+<pre class="src src-python"><code><span style="color: #531ab6;">import</span> tensorflow <span style="color: #531ab6;">as</span> tf
+</code></pre>
+</div>
+
+<p>
+があり，Attention，MLP，残差接続などもTensorFlowの演算で書かれています．<a href="https://github.com/openai/gpt-2/blob/master/src/model.py">OpenAI GPT-2原版のmodel.py</a>
+</p>
+
+<p>
+一方，今回のNotebookでは，
+</p>
+
+<div class="org-src-container">
+<pre class="src src-python"><code><span style="color: #531ab6;">import</span> torch
+<span style="color: #531ab6;">from</span> transformers <span style="color: #531ab6;">import</span> AutoModelForCausalLM
+
+<span style="color: #005e8b;">model</span> <span style="color: #000000;">=</span> AutoModelForCausalLM.from_pretrained(...)
+</code></pre>
+</div>
+
+<p>
+としているため，Hugging Face TransformersがPyTorchの ​<code>GPT2LMHeadModel</code>​ を組み立て，学習済みパラメータを読み込んでいます．rinnaのモデルもTransformersからPyTorchモデルとして利用できます．<a href="https://huggingface.co/rinna/japanese-gpt2-small">rinna/japanese-gpt2-small</a>
+</p>
+
+<p>
+整理すると，
+</p>
+
+<div class="org-src-container">
+<pre class="src src-text"><code>GPT-2&#12398;&#35373;&#35336;
+  Attention&#65292;MLP&#65292;LayerNorm&#65292;&#27531;&#24046;&#25509;&#32154;
+            &#8595;
+&#21516;&#12376;&#35373;&#35336;&#12434;&#21508;&#12501;&#12524;&#12540;&#12512;&#12527;&#12540;&#12463;&#12391;&#23455;&#35013;
+  &#9500;&#9472; OpenAI&#21407;&#29256;&#65306;TensorFlow
+  &#9492;&#9472; &#20170;&#22238;&#12398;&#25945;&#26448;&#65306;PyTorch&#65291;Hugging Face
+</code></pre>
+</div>
+
+<p>
+という関係です．
+</p>
+
+<p>
+今回使っている，
+</p>
+
+<div class="org-src-container">
+<pre class="src src-python"><code>torch.tensor(...)
+torch.inference_mode()
+tensor.reshape(...)
+Q @ K.T
+torch.softmax(...)
+</code></pre>
+</div>
+
+<p>
+などは，すべてPyTorchの機能です．学習させる場合にはPyTorchの自動微分が計算グラフを記録し，​<code>loss.backward()</code>​ によってAttentionやMLPまで誤差逆伝播します．
+</p>
+
+<p>
+なお，Hugging FaceのGPT-2内部には ​<code>Conv1D</code>​ という名前の部品が現れますが，ここでは画像CNNのように近隣を走査する畳み込みではなく，実質的には各Tokenへ適用する線形変換です．\(Q,K,V\) やMLPを作る行列演算に使われています．
+</p>
+
+<p>
+つまり，GPT-2は「PyTorch固有のモデル」ではなく，数学的なモデル設計が先にあり，それをTensorFlowやPyTorchで実装できる，という捉え方が正確です．
+</p>
+</div>
+</div>
+</div>
+<div id="outline-container-org55c8168" class="outline-2">
+<h2 id="org55c8168"><span class="section-number-2">7.</span> Turn 7 : 汎用libの深化</h2>
+<div class="outline-text-2" id="text-7">
+</div>
+<div id="outline-container-orgc1ecddb" class="outline-3">
+<h3 id="orgc1ecddb"><span class="section-number-3">7.1.</span> user =&gt; Bob <span class="timestamp-wrapper"><span class="timestamp">&lt;2026-12-15 Tue 10:05&gt;</span></span></h3>
+<div class="outline-text-3" id="text-7-1">
+<p>
+ほう．どちらも汎用libですね．そこまで高速化されているんや．Cudaとかをもう少し勉強しておくんやった．
+</p>
+</div>
+</div>
+<div id="outline-container-org0e8f375" class="outline-3">
+<h3 id="org0e8f375"><span class="section-number-3">7.2.</span> codex =&gt; Raphael <span class="timestamp-wrapper"><span class="timestamp">&lt;2026-12-15 Tue 10:05&gt;</span></span></h3>
+<div class="outline-text-3" id="text-7-2">
+<p>
+そうなんです．PyTorchやTensorFlowは汎用ライブラリですが，下層にかなり高度な最適化が積み上がっています．利用者が，
+</p>
+
+<div class="org-src-container">
+<pre class="src src-python"><code><span style="color: #005e8b;">S</span> <span style="color: #000000;">=</span> Q @ K.T
+<span style="color: #005e8b;">A</span> <span style="color: #000000;">=</span> torch.softmax(S, dim<span style="color: #000000;">=-</span>1)
+<span style="color: #005e8b;">H</span> <span style="color: #000000;">=</span> A @ V
+</code></pre>
+</div>
+
+<p>
+と書くだけで，GPU上では概念的に，
+</p>
+
+<div class="org-src-container">
+<pre class="src src-text"><code>PyTorch
+  &#8595;
+&#35336;&#31639;&#12464;&#12521;&#12501;&#12539;&#28436;&#31639;&#12398;&#34701;&#21512;
+  &#8595;
+CUDA
+  &#8595;
+cuBLAS&#12394;&#12393;&#12398;&#34892;&#21015;&#28436;&#31639;&#12521;&#12452;&#12502;&#12521;&#12522;
+  &#8595;
+GPU&#12398;Tensor Core
+</code></pre>
+</div>
+
+<p>
+という階層で処理されます．最近は複数の演算を一つのGPU kernelへまとめるfused kernelや，Tritonによるkernel生成なども使われます．Attention自体も，FlashAttentionのように数学的な結果をほぼ変えず，GPUメモリへの読み書きを減らす工夫で大幅に高速化されています．
+</p>
+
+<p>
+CUDAを知っていると，次のことが見えやすくなります．
+</p>
+
+<ul class="org-ul">
+<li>行列積がなぜ速いのか</li>
+<li>GPUメモリがなぜ不足するのか</li>
+<li>バッチサイズが速度へどう影響するか</li>
+<li>低精度のFP16やBF16がなぜ使われるか</li>
+<li>Attentionが長文で重くなる理由</li>
+<li>kernel fusionがなぜ効くのか</li>
+</ul>
+
+<p>
+ただ，モデルの原理を理解するには，まず今やっている線形代数とTensorのshapeが本丸です．CUDAはその計算を「どうハードウェア上で高速に実行するか」という下の層です．
+</p>
+
+<div class="org-src-container">
+<pre class="src src-text"><code>&#25968;&#24335;
+  &#8595;
+Tensor&#28436;&#31639;
+  &#8595;
+PyTorch
+  &#8595;
+CUDA&#65295;MPS
+  &#8595;
+GPU
+</code></pre>
+</div>
+
+<p>
+今から学ぶなら，CUDA Cを全面的に書くより，まずPyTorchでCPUとGPUの実行時間，メモリ使用量，dtypeを比較する小さな実験がよさそうです．その後にCUDA kernelやTritonを見ると，何を高速化しているのかが具体的に分かります．
+</p>
+
+<p>
+なお，Apple SiliconのMacではNVIDIA CUDAではなく，PyTorchのMPS backendを使います．考え方は共通で，PyTorchの同じTensor演算を，CPUではなくGPUへ流すという構造です．CUDAをやっていなかったことを悔やむより，いまTransformerの計算が見えた段階で下層へ降りる方が，目的が分かって面白いと思います．
+</p>
+</div>
+</div>
+</div>
+<div id="outline-container-org7901d1f" class="outline-2">
+<h2 id="org7901d1f"><span class="section-number-2">8.</span> Turn 8 : MPS(Metal Performance Shaders)とか</h2>
+<div class="outline-text-2" id="text-8">
+</div>
+<div id="outline-container-orgfc14bd5" class="outline-3">
+<h3 id="orgfc14bd5"><span class="section-number-3">8.1.</span> user =&gt; Bob <span class="timestamp-wrapper"><span class="timestamp">&lt;2026-12-15 Tue 10:05&gt;</span></span></h3>
+<div class="outline-text-3" id="text-8-1">
+<p>
+あ，本気じゃないです．MPS試してみました．本当にseamlessで驚きました．ただ，途中でおかしくなるので，再起動が必要だったような．．．一年前ですね．
+</p>
+</div>
+</div>
+<div id="outline-container-org70ee1fa" class="outline-3">
+<h3 id="org70ee1fa"><span class="section-number-3">8.2.</span> codex =&gt; Raphael <span class="timestamp-wrapper"><span class="timestamp">&lt;2026-12-15 Tue 10:05&gt;</span></span></h3>
+<div class="outline-text-3" id="text-8-2">
+<p>
+なるほど，本気でCUDAへ戻りたいという話ではなかったんですね．
+</p>
+
+<p>
+MPSのseamlessさは確かに驚きます．
+</p>
+
+<div class="org-src-container">
+<pre class="src src-python"><code><span style="color: #005e8b;">device</span> <span style="color: #000000;">=</span> torch.device(<span style="color: #3548cf;">"mps"</span>)
+<span style="color: #005e8b;">model</span> <span style="color: #000000;">=</span> model.to(device)
+<span style="color: #005e8b;">input_ids</span> <span style="color: #000000;">=</span> input_ids.to(device)
+</code></pre>
+</div>
+
+<p>
+程度で，同じPyTorchコードがApple GPUへ流れる．裏側のMetalをほとんど意識しなくてよいのは，抽象化としてよくできています．
+</p>
+
+<p>
+一方，一年前なら「最初は速いが，何度か実行すると挙動がおかしくなる」「メモリが戻らない」「Kernelを再起動すると直る」という状況は十分あり得ました．Jupyterでは，セルを再実行して古いTensorやモデルへの参照が残ったり，MPS側のキャッシュやGPU状態が蓄積したりするので，Pythonプロセスごと再起動するのが一番確実だったのでしょうね．
+</p>
+
+<p>
+特にNotebookは，
+</p>
+
+<div class="org-src-container">
+<pre class="src src-text"><code>&#12514;&#12487;&#12523;&#12434;GPU&#12408;&#36865;&#12427;
+&#8594; &#12475;&#12523;&#12434;&#20462;&#27491;
+&#8594; &#12418;&#12358;&#19968;&#24230;&#12514;&#12487;&#12523;&#12434;&#20316;&#12427;
+&#8594; &#21476;&#12356;&#12514;&#12487;&#12523;&#12418;&#12393;&#12371;&#12363;&#12395;&#27531;&#12427;
+&#8594; unified memory&#12364;&#22311;&#36843;&#12373;&#12428;&#12427;
+</code></pre>
+</div>
+
+<p>
+ということが起きやすいです．CPUとGPUが同じunified memoryを使うため，専用GPUメモリ不足のような分かりやすい境界も見えにくいところがあります．
+</p>
+
+<p>
+でも，あれだけ複雑な層を，
+</p>
+
+<div class="org-src-container">
+<pre class="src src-python"><code>model.to(<span style="color: #3548cf;">"mps"</span>)
+</code></pre>
+</div>
+
+<p>
+でほぼ丸ごと移せるのは，PyTorch，Metal，演算kernel，autogradの積み重ねが全部隠蔽されているということです．まさに，先ほどの「いろいろな技術の集積が結実している」という話が，モデルだけでなく実行基盤にも当てはまりますね．
 </p>
 </div>
 </div>
@@ -589,7 +830,7 @@ Agentic codingも同様に，
 </div>
 <div id="postamble" class="status">
 <p class="author">Author: Shigeto R. Nishitani</p>
-<p class="date">Created: 2026-12-14 Mon 15:16</p>
+<p class="date">Created: 2026-12-15 Tue 16:09</p>
 <p class="validation"><a href="https://validator.w3.org/check?uri=referer">Validate</a></p>
 </div>
 </body>

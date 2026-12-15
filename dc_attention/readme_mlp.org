@@ -272,8 +272,232 @@ Agentic codingも同様に，
 
 全体像とは，すべてを知ることではなく，​*知らない新技術を見たときに，どこへ接続すればよいか分かること*​なのかもしれません．
 
-* Turn 6 : 残りの会話のOrg形式での保存
-** user => Bob <2026-12-14 Mon 15:12>
-うん．Agentをcodeで書くというのも可能なようですから，次はそのあたりを攻めてみたいですね．あ，そのまえにこの残りのchatをreadme_mlp.orgとして同じdirに保存してください．ここは離れます．
-** codex => Raphael <2026-12-14 Mon 15:12>
-前回の保存以降の会話全6ターンを =dc_attention/readme_mlp.org= に保存しました．
+* Turn 6 : PyTorch?
+** user => Bob <2026-12-15 Tue 10:05>
+GPT2モデルも基本はPyTorchで作ったんだろうか？
+
+** codex => Raphael <2026-12-15 Tue 10:05>
+今回の課題で動かしているGPT-2は，PyTorch版です．ただし，元祖OpenAI GPT-2はTensorFlowで実装されていました．
+
+OpenAIの原版コードには，
+
+#+begin_src python
+import tensorflow as tf
+#+end_src
+
+があり，Attention，MLP，残差接続などもTensorFlowの演算で書かれています．[[https://github.com/openai/gpt-2/blob/master/src/model.py][OpenAI GPT-2原版のmodel.py]]
+
+一方，今回のNotebookでは，
+
+#+begin_src python
+import torch
+from transformers import AutoModelForCausalLM
+
+model = AutoModelForCausalLM.from_pretrained(...)
+#+end_src
+
+としているため，Hugging Face TransformersがPyTorchの ​=GPT2LMHeadModel=​ を組み立て，学習済みパラメータを読み込んでいます．rinnaのモデルもTransformersからPyTorchモデルとして利用できます．[[https://huggingface.co/rinna/japanese-gpt2-small][rinna/japanese-gpt2-small]]
+
+整理すると，
+
+#+begin_src text
+GPT-2の設計
+  Attention，MLP，LayerNorm，残差接続
+            ↓
+同じ設計を各フレームワークで実装
+  ├─ OpenAI原版：TensorFlow
+  └─ 今回の教材：PyTorch＋Hugging Face
+#+end_src
+
+という関係です．
+
+今回使っている，
+
+#+begin_src python
+torch.tensor(...)
+torch.inference_mode()
+tensor.reshape(...)
+Q @ K.T
+torch.softmax(...)
+#+end_src
+
+などは，すべてPyTorchの機能です．学習させる場合にはPyTorchの自動微分が計算グラフを記録し，​=loss.backward()=​ によってAttentionやMLPまで誤差逆伝播します．
+
+なお，Hugging FaceのGPT-2内部には ​=Conv1D=​ という名前の部品が現れますが，ここでは画像CNNのように近隣を走査する畳み込みではなく，実質的には各Tokenへ適用する線形変換です．\(Q,K,V\) やMLPを作る行列演算に使われています．
+
+つまり，GPT-2は「PyTorch固有のモデル」ではなく，数学的なモデル設計が先にあり，それをTensorFlowやPyTorchで実装できる，という捉え方が正確です．
+* Turn 7 : 汎用libの深化
+** user => Bob <2026-12-15 Tue 10:05>
+ほう．どちらも汎用libですね．そこまで高速化されているんや．Cudaとかをもう少し勉強しておくんやった．
+
+** codex => Raphael <2026-12-15 Tue 10:05>
+そうなんです．PyTorchやTensorFlowは汎用ライブラリですが，下層にかなり高度な最適化が積み上がっています．利用者が，
+
+#+begin_src python
+S = Q @ K.T
+A = torch.softmax(S, dim=-1)
+H = A @ V
+#+end_src
+
+と書くだけで，GPU上では概念的に，
+
+#+begin_src text
+PyTorch
+  ↓
+計算グラフ・演算の融合
+  ↓
+CUDA
+  ↓
+cuBLASなどの行列演算ライブラリ
+  ↓
+GPUのTensor Core
+#+end_src
+
+という階層で処理されます．最近は複数の演算を一つのGPU kernelへまとめるfused kernelや，Tritonによるkernel生成なども使われます．Attention自体も，FlashAttentionのように数学的な結果をほぼ変えず，GPUメモリへの読み書きを減らす工夫で大幅に高速化されています．
+
+CUDAを知っていると，次のことが見えやすくなります．
+
+- 行列積がなぜ速いのか
+- GPUメモリがなぜ不足するのか
+- バッチサイズが速度へどう影響するか
+- 低精度のFP16やBF16がなぜ使われるか
+- Attentionが長文で重くなる理由
+- kernel fusionがなぜ効くのか
+
+ただ，モデルの原理を理解するには，まず今やっている線形代数とTensorのshapeが本丸です．CUDAはその計算を「どうハードウェア上で高速に実行するか」という下の層です．
+
+#+begin_src text
+数式
+  ↓
+Tensor演算
+  ↓
+PyTorch
+  ↓
+CUDA／MPS
+  ↓
+GPU
+#+end_src
+
+今から学ぶなら，CUDA Cを全面的に書くより，まずPyTorchでCPUとGPUの実行時間，メモリ使用量，dtypeを比較する小さな実験がよさそうです．その後にCUDA kernelやTritonを見ると，何を高速化しているのかが具体的に分かります．
+
+なお，Apple SiliconのMacではNVIDIA CUDAではなく，PyTorchのMPS backendを使います．考え方は共通で，PyTorchの同じTensor演算を，CPUではなくGPUへ流すという構造です．CUDAをやっていなかったことを悔やむより，いまTransformerの計算が見えた段階で下層へ降りる方が，目的が分かって面白いと思います．
+
+* Turn 8 : MPS(Metal Performance Shaders)とか
+** user => Bob <2026-12-15 Tue 10:05>
+あ，本気じゃないです．MPS試してみました．本当にseamlessで驚きました．ただ，途中でおかしくなるので，再起動が必要だったような．．．一年前ですね．
+
+** codex => Raphael <2026-12-15 Tue 10:05>
+なるほど，本気でCUDAへ戻りたいという話ではなかったんですね．
+
+MPSのseamlessさは確かに驚きます．
+
+#+begin_src python
+device = torch.device("mps")
+model = model.to(device)
+input_ids = input_ids.to(device)
+#+end_src
+
+程度で，同じPyTorchコードがApple GPUへ流れる．裏側のMetalをほとんど意識しなくてよいのは，抽象化としてよくできています．
+
+一方，一年前なら「最初は速いが，何度か実行すると挙動がおかしくなる」「メモリが戻らない」「Kernelを再起動すると直る」という状況は十分あり得ました．Jupyterでは，セルを再実行して古いTensorやモデルへの参照が残ったり，MPS側のキャッシュやGPU状態が蓄積したりするので，Pythonプロセスごと再起動するのが一番確実だったのでしょうね．
+
+特にNotebookは，
+
+#+begin_src text
+モデルをGPUへ送る
+→ セルを修正
+→ もう一度モデルを作る
+→ 古いモデルもどこかに残る
+→ unified memoryが圧迫される
+#+end_src
+
+ということが起きやすいです．CPUとGPUが同じunified memoryを使うため，専用GPUメモリ不足のような分かりやすい境界も見えにくいところがあります．
+
+でも，あれだけ複雑な層を，
+
+#+begin_src python
+model.to("mps")
+#+end_src
+
+でほぼ丸ごと移せるのは，PyTorch，Metal，演算kernel，autogradの積み重ねが全部隠蔽されているということです．まさに，先ほどの「いろいろな技術の集積が結実している」という話が，モデルだけでなく実行基盤にも当てはまりますね．
+
+* with Gemeni 1 : metal performance shadersの元来の意味は?
+** user
+metal performance shadersの元来の意味は?
+** gemini
+Metal Performance Shaders（MPS）は、AppleのGPU向けフレームワーク「Metal」上で動作する、高度に最適化された演算処理（シェーダー）のライブラリです。 開発者がゼロから複雑なGPUプログラム（シェーダー）を書かなくても、Apple製デバイスのGPU性能を最大限に引き出せるようにAppleが用意した「既製品の高性能パーツ集」を指します。
+
+言葉の成り立ち（元来の意味）
+
+それぞれの単語を分解すると、本来の役割が明確になります。 • Metal Appleが開発した、GPU（グラフィック処理装置）を直接制御するための低レベルAPI（グラフィックスおよびコンピュートフレームワーク）の名前です。ハードウェア（金属＝Metal）に近い層で直接制御できることから名付けられました。 • Performance Apple製の各GPUアーキテクチャ（Apple Siliconなど）に対して、極限まで高速化・最適化（チューニング）されていることを意味します。 • Shaders（シェーダー） 元々は3Dグラフィックスで「陰影（Shade）や色味を計算する小さなプログラム」を指す言葉です。転じて現在では、GPU上で並列実行される計算プログラム全般（コンピュートシェーダー）を意味します。
+
+登場の背景と役割
+
+元々は画像処理（ぼかし、エッジ検出、ヒストグラム計算など）や行列演算をGPUで超高速に処理する目的で2015年（iOS 9 / OS X El Capitanの時代）に登場しました。 その後、深層学習（ディープラーニング）の普及に伴い、畳み込みニューラルネットワーク（CNN）などの機械学習に必要な行列計算を高速化する機能が大幅に拡充されました。現在では、PyTorchなどのAIフレームワークをMacのGPUで動かす際のバックエンドとしても広く知られています。 MPSについて、さらに知りたい領域はありますか？ PyTorchなどのAI・機械学習での活用方法画像処理やグラフィックス開発での具体的な機能MetalやCore MLとの違いや使い分け ご希望があれば詳しく解説します。
+
+* with Gemini 2 : shaderで演算処理の意味があるのですか？
+** Gemini
+はい、現在のGPUプログラミングにおいて「Shader（シェーダー）」は「GPU上で並列実行される演算プログラム全般」という意味で使われます。 元々は「陰影（Shade）をつける処理」だけを指していましたが、技術の発展とともに言葉の意味が拡張されました。
+
+意味が広がった経緯
+
+• 1. 元来の意味（1980〜1990年代） 3Dグラフィックスにおいて、光の当たり方や影の付き方、質感（光沢や凹凸）を計算して「ピクセルの色を決める小さなプログラム」を指していました。文字通り「Shade（陰影）を作るもの」という意味です。 • 2. 転用の始まり（2000年代前半） GPUの「大量のピクセルの色を同時に計算する能力」が、物理シミュレーションや科学技術計算にも使えると気づかれ始めました。当初は、計算したい数値データを無理やり「画像の色データ」に見立ててシェーダーに計算させる工夫（GPGPUの黎明期）が行われていました。 • 3. 現在の意味（2000年代後半〜現在） グラフィックス描画とは無関係に、純粋な数値計算やデータ処理だけをGPUに行わせるための「Compute Shader（コンピュートシェーダー）」という仕組みが正式に導入されました。この頃から、シェーダーは「GPUに実行させる計算プログラムの単位」という広い意味を持つようになりました。
+
+まとめ
+
+したがって、Metal Performance Shaders における「Shaders」は、絵を描くためのプログラムではなく、「GPUのコアを並列に動かして高速計算を行うための汎用的な演算プログラム群」という意味合いで使われています。 GPUの演算やシェーダーについて、さらに深掘りしたい点はありますか？ CPUとGPUの計算の仕組みの違いCompute Shaderの具体的な記述イメージApple SiliconにおけるGPU演算の特徴 興味のあるテーマがあればお知らせください。
+
+
+* with Gemini 3 : Cudaとの内部計算の違いはどこですか？
+** Gemini
+Metal Performance Shaders（MPS）とCUDA（NVIDIA）の最も大きな内部計算の違いは、「メモリへのアクセス方法（アーキテクチャ）」と「演算の実行単位・ハードウェア特化機能」にあります。
+どちらも「大量のデータを並列で計算する」という基本原理は同じですが、基盤となるハードウェア設計の違いにより、内部でのデータの扱い方や計算の最適化アプローチが大きく異なります。
+
+1. メモリ構造とデータ転送の違い（最大の差）
+
+内部計算の効率に最も影響するのが、CPUとGPUのメモリの関係です。
+
+比較項目	Metal Performance Shaders (Apple Silicon)	CUDA (NVIDIA GPU)
+メモリ構造	ユニファイドメモリ (UMA)	ディスクリートメモリ (VRAM分離)
+データアクセス	CPUとGPUが同じメモリ空間を直接参照	CPUメモリ(RAM)からGPUメモリ(VRAM)へコピーが必要
+オーバーヘッド	データ転送の遅延がほぼゼロ	PCIeバスを通じたデータ転送時間が発生
+
+• MPS: CPUで用意したデータをコピーせずに、GPUがそのまま計算を開始できます。小〜中規模のデータを頻繁にやり取りする処理や、巨大なメモリ（32GBや64GBなど）を必要とする大規模言語モデル（LLM）の計算において、メモリの壁を超えやすい構造です。
+• CUDA: 計算前に「ホスト（CPU）からデバイス（GPU）へデータを送る」という明確なステップが必要です。ただし、一度VRAMに載ってしまえば、HBM（広帯域メモリ）などの超高速な専用メモリを使って圧倒的な速度で計算できます。
+
+2. ハードウェアの演算コアと命令セットの違い
+
+内部で実際に数値を掛けたり足したりする「演算器」の作りも異なります。
+• SIMD（シムド）の実行単位
+GPUは複数のスレッドを束ねて同時に同じ命令を実行します。CUDAでは32スレッドを1つの単位（Warp）として扱いますが、AppleのGPU（Metal）ではSIMD-groupと呼ばれ、主に32スレッド単位（アーキテクチャにより可変）で実行されます。また、AppleのGPUは「タイルベース遅延レンダリング（TBDR）」という省電力・高効率なグラフィックス設計をベースにしており、チップ内の高速なキャッシュ（タイルメモリ）にデータを留めて計算する設計が組み込まれています。
+• 行列演算専用コアの有無と違い
+	• CUDA (Tensor Core): NVIDIAはAI計算向けに「Tensor Core（テンソルコア）」という巨大な行列積和演算（FMA）専用回路をGPUコア内に搭載しています。
+	• MPS (AMX / GPU ALU): Apple Siliconでは、GPU自体の汎用演算ユニット（ALU）のSIMD演算を極限まで最適化して行列計算を行います（なお、AppleのNeural EngineやCPU側のAMXとは別の経路で、MPSはあくまでGPUの演算ユニットを使います）。
+
+3. 開発アプローチ（APIの抽象度）の違い
+
+内部計算をどのようにプログラムで制御するかという設計思想も異なります。
+• CUDA（汎用プログラミングモデル）:
+C++を拡張した言語を使い、開発者が「どのスレッドがどのメモリ番地を計算するか」を細かく制御して独自の計算処理（カーネル）を書くのが基本です（その上にcuDNNなどのライブラリが存在します）。
+• MPS（最適化済みライブラリ群）:
+Appleが自社のGPUアーキテクチャのクセ（キャッシュサイズやスレッドの分割数など）を熟知した上で、「最も速く動く計算手順」をあらかじめアセンブリレベルでチューニングして詰め込んだライブラリです。開発者は内部の並列化の詳細を意識せず、用意された関数（行列積や畳み込みなど）を呼び出すだけでハードウェアの限界性能を引き出せます。
+
+まとめ
+
+• CUDAは、専用高速メモリ（VRAM）とTensor Coreを駆使し、「巨大な計算を力技と圧倒的な帯域幅で一気にさばく」のが得意です。
+• MPSは、CPUとメモリを共有する構造を活かし、「データコピーの無駄を省き、省電力かつ広大なメモリ空間で効率よく計算する」設計になっています。
+さらに詳しく知りたい部分はありますか？
+ローカルLLMやPyTorchを動かす際の、MPSとCUDAの具体的なパフォーマンスや挙動の違いタイルメモリやスレッド管理など、GPUアーキテクチャのより深い技術詳細AppleのNeural Engine (Core ML) とMPSの内部処理の違い
+興味のあるトピックがあればお知らせください。
+
+* with Gemini 4 : PyTorchのmps呼び出しがよく止まったのですが，今は改善されていますか？
+** Gemini
+はい、最新のPyTorch（特に2.15以降）では、MPSが突然フリーズ・停止する問題の多くが大幅に改善されています。 [[https://huggingface.co/blog/mps-pytorch-2-15][1]], [[https://liberators.co.jp/mps-pytorch-2-15/][2]] ただし、かつての不具合の根本原因であった「メモリ管理」や「特定の処理経路」に起因する停止は構造的な修正が進んだ一方で、長時間の連続処理など一部のケースでは現在も回避策が必要になる場面が残っています。 [[https://liberators.co.jp/mps-pytorch-2-15/][1]], [[https://github.com/pytorch/pytorch/issues/201378][2]]
+
+1. 大幅に改善されたポイント
+
+これまでの「無言でフリーズする」「突然強制終了する」原因の多くは、2026年に入ってからのPyTorchとHugging Faceチームの共同改善によって解消されました。 [[https://huggingface.co/blog/mps-pytorch-2-15][1]], [[https://liberators.co.jp/mps-pytorch-2-15/][2]] • MPSGraphからの脱却（専用Metalカーネル化） かつては多くの演算が中間層である「MPSGraph」を経由しており、ここでメモリリークやコマンドバッファのデッドロック（停止）が多発していました。最新の PyTorch 2.15 では、Attentionやパディング、線形層などの主要演算が専用のMetalカーネルへ直接置き換えられ、メモリ使用量の暴走（例：270GB→8GBへの激減など）と停止リスクが大幅に減っています。 [[https://github.com/pytorch/pytorch/issues/201378][1]], [[https://liberators.co.jp/mps-pytorch-2-15/][2]] • 未サポート演算による停止の減少 非連続テンソル（non-contiguous tensors）の扱いや、複素数・特殊な線形代数演算などがネイティブ対応したことで、エラーも出ずに処理が止まるケースが減りました。 [[https://elanapearl.github.io/blog/2025/the-bug-that-taught-me-pytorch/][1]], [[https://liberators.co.jp/mps-pytorch-2-15/][2]] • ストリーム制御の導入 CUDAと同様に torch.mps.Stream や torch.mps.synchronize による明示的な同期・キュー制御が強化され、処理の詰まりが起きにくくなっています。 [[https://openteams.com/engineering-blog/pytorch-year-in-review-2026/][1]], [[https://liberators.co.jp/mps-pytorch-2-15/][2]]
+
+2. [@2] 現在も注意が必要なケースと回避策
+
+基本の安定性は劇的に上がりましたが、大規模なRAGのインデックス作成（大量のEmbedding生成）や長時間の学習ループなどでは、現在でも以下のような現象が報告されています。 [[https://github.com/pytorch/pytorch/issues/201378][1]] • 長時間連続実行でのハングアップ 累積で数分以上連続してGPU計算を回し続けると、MPSGraphのキャッシュが膨らみ続けてOSレベルでプロセスが停止（kill -9 しか効かない状態）する事例が PyTorchのGitHub Issue でも報告されています。 • 有効な回避策（定期的なキャッシュ解放） ループ処理の中で数バッチごとに以下の2行を挟むことで、メモリ圧迫による停止を確実に防げます。python torch.mps.empty_cache() torch.mps.synchronize() コードは注意してご使用ください。 • DataLoaderの num_workers macOS環境で DataLoader を使う際、num_workers を 1 以上にするとプロセス間通信でデッドロックして止まる現象は現在も起きやすいため、num_workers=0 に設定するのが最も安全です。 [[https://discuss.pytorch.org/t/freezing-training-without-no-reason/172419][1]], [[https://github.com/pytorch/pytorch/issues/201378][2]], [[https://forums.developer.nvidia.com/t/my-desktop-freezes-at-random-times-while-training-with-pytorch/272642][3]] 現在の環境や用途に合わせて、さらに具体的な確認や対策をお伝えできます。よろしければ教えてください。 • お使いの PyTorchのバージョン（2.15以降か、それ以前か） • 止まっていた際の 具体的な処理内容（ローカルLLMの推論、Embedding生成、学習ループなど）

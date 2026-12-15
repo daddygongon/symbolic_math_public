@@ -3,7 +3,7 @@
 "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
 <html xmlns="http://www.w3.org/1999/xhtml" lang="jp" xml:lang="jp">
 <head>
-<!-- 2026-12-15 Tue 14:51 -->
+<!-- 2026-12-15 Tue 16:25 -->
 <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>課題12日(dc)目 Attention機構と重みの学習</title>
@@ -28,8 +28,8 @@
 <h2>Table of Contents</h2>
 <div id="text-table-of-contents" role="doc-toc">
 <ul>
-<li><a href="#org7397ca9">1. 今週提出の課題</a></li>
-<li><a href="#orgf97d6be">2. rinna/japanese-gpt2-small</a></li>
+<li><a href="#org4da293f">1. 今週提出の課題</a></li>
+<li><a href="#orga25896a">2. rinna/japanese-gpt2-small</a></li>
 </ul>
 </div>
 </div>
@@ -52,8 +52,8 @@
 </tr>
 </tbody>
 </table>
-<div id="outline-container-org7397ca9" class="outline-2">
-<h2 id="org7397ca9"><span class="section-number-2">1.</span> 今週提出の課題</h2>
+<div id="outline-container-org4da293f" class="outline-2">
+<h2 id="org4da293f"><span class="section-number-2">1.</span> 今週提出の課題</h2>
 <div class="outline-text-2" id="text-1">
 <p>
 実モデルのデモで，入力をトークンに分け，Attention機構を使って次のトークンを予測する流れを見ます．
@@ -69,40 +69,53 @@
 <col  class="org-left" />
 
 <col  class="org-left" />
+
+<col  class="org-left" />
 </colgroup>
 <tbody>
 <tr>
-<td class="org-left">提出課題（LUNAへ）</td>
+<td class="org-left">LUNAへ(pdfも)</td>
+<td class="org-left">先週からの宿題(実モデルのデモ)</td>
+<td class="org-left"><a href="./q11_llm_attention_demo.ipynb">q11_llm_attention_demo.ipynb</a></td>
+<td class="org-left"><a href="https://github.com/daddygongon/symbolic_math_public/blob/main/dc_attention/q11_llm_attention_demo.ipynb">GitHub</a></td>
+</tr>
+
+<tr>
+<td class="org-left">LUNAへ(pdfも)</td>
+<td class="org-left">提出課題</td>
 <td class="org-left"><a href="./q6_for_attention.ipynb">q6_for_attention.ipynb</a></td>
 <td class="org-left"><a href="https://github.com/daddygongon/symbolic_math_public/blob/main/dc_attention/q6_for_attention.ipynb">GitHub</a></td>
 </tr>
 
 <tr>
+<td class="org-left">教卓へ(手書き)</td>
 <td class="org-left">提出用紙（まとめ，+2）</td>
 <td class="org-left"><a href="q6_attention_ans_sheet_trial.pdf">q6_attention_ans_sheet_trial.pdf</a></td>
 <td class="org-left">&nbsp;</td>
 </tr>
 
 <tr>
+<td class="org-left">提出なし</td>
 <td class="org-left">参考資料（連鎖率）</td>
 <td class="org-left"><a href="https://kwanseio365-my.sharepoint.com/:b:/g/personal/cru32369_kwansei_ac_jp/cQq-lWzphBAGTZTh-6-RA3jtEgUDGG4WSpRqu4ssbgzDyeSUag">Raschka_LLM_A1_PyTorch</a></td>
 <td class="org-left">&nbsp;</td>
 </tr>
 
 <tr>
+<td class="org-left">上と同じ</td>
 <td class="org-left">提出用紙 答案</td>
-<td class="org-left"><a href="./hidden_files/q6_attention_ans_sheet_example.pdf">./hidden_files/q6_attention_ans_sheet_example.pdf</a></td>
+<td class="org-left"><a href="./q6_attention_ans_sheet_example.pdf">./q6_attention_ans_sheet_example.pdf</a></td>
 <td class="org-left">&nbsp;</td>
 </tr>
 
 <tr>
+<td class="org-left">上と同じ</td>
 <td class="org-left">提出課題答案</td>
-<td class="org-left"><a href="./hidden_files/q6_for_attention_ans.ipynb">./hidden_files/q6_for_attention_ans.ipynb</a></td>
-<td class="org-left">&nbsp;</td>
+<td class="org-left"><a href="./q6_for_attention_ans.ipynb">./q6_for_attention_ans.ipynb</a></td>
+<td class="org-left"><a href="https://github.com/daddygongon/symbolic_math_public/blob/main/dc_attention/q6_for_attention_ans.ipynb">GitHub</a></td>
 </tr>
 </tbody>
 </table>
-
 
 <ol class="org-ol">
 <li>問1では，閲覧時間から会員登録の確率を求めてグラフにし，実際の結果に割り当てた確率から損失を計算します．長時間閲覧しても登録しなかった場合を使って，大きな損失が起こる確率も考えます．</li>
@@ -113,8 +126,8 @@
 </ol>
 </div>
 </div>
-<div id="outline-container-orgf97d6be" class="outline-2">
-<h2 id="orgf97d6be"><span class="section-number-2">2.</span> rinna/japanese-gpt2-small</h2>
+<div id="outline-container-orga25896a" class="outline-2">
+<h2 id="orga25896a"><span class="section-number-2">2.</span> rinna/japanese-gpt2-small</h2>
 <div class="outline-text-2" id="text-2">
 <table border="2" cellspacing="0" cellpadding="6" rules="groups" frame="hsides">
 
@@ -164,7 +177,7 @@
 </div>
 <div id="postamble" class="status">
 <p class="author">Author: Shigeto R. Nishitani</p>
-<p class="date">Created: 2026-12-15 Tue 14:51</p>
+<p class="date">Created: 2026-12-15 Tue 16:25</p>
 <p class="validation"><a href="https://validator.w3.org/check?uri=referer">Validate</a></p>
 </div>
 </body>
