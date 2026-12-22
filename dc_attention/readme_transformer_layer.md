@@ -191,7 +191,7 @@ Attention部分の内部が，
 
 したがって，全体像は次のようになります．
 
-``` text
+```
 トークン
   ↓
 埋め込みベクトル
@@ -233,7 +233,7 @@ RNNでは，文章を左から順番に処理し，隠れ状態 $`h_t`$ を次�
  h_t=f(x_t,h_{t-1}) 
 ```
 
-``` text
+```
 日本 → の → 首都 → は → どこ
        h₁ → h₂ → h₃ → h₄ → h₅
 ```
@@ -244,7 +244,7 @@ RNNでは，文章を左から順番に処理し，隠れ状態 $`h_t`$ を次�
  X^{(\ell+1)} =\operatorname{TransformerLayer}_{\ell}(X^{(\ell)}) 
 ```
 
-``` text
+```
 各トークンの埋め込み
         ↓
 第1 Transformer層で更新
@@ -292,7 +292,7 @@ All you need is attentionでRNNなしのATTENtion計算でlinearlizeしてたと
 
 そして，AttentionとMLPを通った出力が次の層への入力になります．
 
-``` text
+```
 埋め込み X⁽⁰⁾
   ↓
 第1層：Attention → MLP

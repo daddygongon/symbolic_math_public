@@ -102,7 +102,7 @@ RNNやCNNは現実のLLMでparameter学習に使われているのですか？ �
 
 今回のGPT-2では，12個のTransformer層が中間層です．
 
-``` text
+```
 Token ID
   ↓
 埋め込み層
@@ -122,7 +122,7 @@ Transformer層12
 
 各Transformer層には，主に以下が含まれます．
 
-``` text
+```
 Attention
   ├─ Qを作る線形変換
   ├─ Kを作る線形変換
@@ -149,7 +149,7 @@ LayerNorm，残差接続
 
 学習時には，正解の次Tokenとモデルの予測を比較して損失を計算します．
 
-``` text
+```
 入力：「日本の首都は」
 正解：「東京」
 予測：「大阪」「東京」……
@@ -215,7 +215,7 @@ Attentionとの役割の違いは，
 
 と考えると分かりやすいです．
 
-``` text
+```
 Attention
 「日本」「首都」「東京」の関係を集める
               ↓
@@ -250,7 +250,7 @@ semi-latticeという捉え方はかなり的確です．知識は単純な木�
 
 例えばRAGの亜流も，名前を全部覚えるより，
 
-``` text
+```
 何を保存するか
   ↓
 どう分割・索引化するか
@@ -270,7 +270,7 @@ semi-latticeという捉え方はかなり的確です．知識は単純な木�
 
 Agentic codingも同様に，
 
-``` text
+```
 モデル
 ＋コンテキスト管理
 ＋検索
@@ -318,7 +318,7 @@ model = AutoModelForCausalLM.from_pretrained(...)
 
 整理すると，
 
-``` text
+```
 GPT-2の設計
   Attention，MLP，LayerNorm，残差接続
             ↓
@@ -363,7 +363,7 @@ H = A @ V
 
 と書くだけで，GPU上では概念的に，
 
-``` text
+```
 PyTorch
   ↓
 計算グラフ・演算の融合
@@ -388,7 +388,7 @@ CUDAを知っていると，次のことが見えやすくなります．
 
 ただ，モデルの原理を理解するには，まず今やっている線形代数とTensorのshapeが本丸です．CUDAはその計算を「どうハードウェア上で高速に実行するか」という下の層です．
 
-``` text
+```
 数式
   ↓
 Tensor演算
@@ -428,7 +428,7 @@ input_ids = input_ids.to(device)
 
 特にNotebookは，
 
-``` text
+```
 モデルをGPUへ送る
 → セルを修正
 → もう一度モデルを作る

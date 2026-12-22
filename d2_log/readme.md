@@ -62,8 +62,6 @@ python 3.14.6だと伝えたところ
 
 ## answer
 
-``` example
-pip install pyzmq --only-binary=:all: --upgrade --pre
-```
+    pip install pyzmq --only-binary=:all: --upgrade --pre
 
 で解決．やれやれ
