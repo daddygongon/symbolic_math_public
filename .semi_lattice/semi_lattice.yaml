@@ -49,7 +49,7 @@
   :name: d13 12/22 最終個別試験(Attention of LLM)
   :type: icon
   :file_path: dd_final_exam/readme.html
-  :icon_path: ".semi_lattice/icons/folder.png"
+  :icon_path: dd_final_exam/dummy_icon.png
   :x: 157
   :y: 368
   :color: green
